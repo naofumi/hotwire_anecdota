@@ -9,7 +9,7 @@ descriptors:
   technologies:
     - React
   demo_urls:
-    - ["Reactでステートを持つデモ", "/iphone"]
+    - ["Reactでステートを持つデモ", "/react/iphone"]
   related_pages:
     - /introduction/complex_ui
     - /examples/using_with_react
