@@ -2,7 +2,7 @@ require "test_helper"
 
 class RoomNightsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @room_night = room_nights(:one)
+    @room_night = room_nights(:superior_1_20260501)
   end
 
   test "should get index" do
@@ -17,9 +17,13 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create room_night" do
     assert_difference("RoomNight.count") do
-      post room_nights_url,
-           params: { room_night: { booking_id: @room_night.booking_id, date: @room_night.date,
-                                   room_id: @room_night.room_id } }
+      post room_nights_url, params: {
+        room_night: {
+          date: "2030-01-01",
+          reservation_id: reservations(:masuo).id,
+          room_id: rooms(:single_1).id
+        }
+      }
     end
 
     assert_redirected_to room_night_url(RoomNight.last)
@@ -30,15 +34,29 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "show json names the reservation" do
+    get room_night_url(@room_night, format: :json)
+
+    assert_response :success
+    body = JSON.parse(response.body)
+    assert_equal @room_night.reservation_id, body["reservation_id"]
+    assert_nil body["booking_id"]
+  end
+
   test "should get edit" do
     get edit_room_night_url(@room_night)
     assert_response :success
   end
 
   test "should update room_night" do
-    patch room_night_url(@room_night),
-          params: { room_night: { booking_id: @room_night.booking_id, date: @room_night.date,
-                                  room_id: @room_night.room_id } }
+    patch room_night_url(@room_night), params: {
+      room_night: {
+        date: @room_night.date,
+        reservation_id: @room_night.reservation_id,
+        room_id: @room_night.room_id
+      }
+    }
+
     assert_redirected_to room_night_url(@room_night)
   end
 
