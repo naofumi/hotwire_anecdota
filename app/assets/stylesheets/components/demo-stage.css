@@ -16,6 +16,10 @@
     }
 
     .demo-stage__canvas {
-        @apply relative flex min-h-80 items-center justify-center rounded-2xl border border-orange-100 bg-gradient-to-b from-[#FFF8F2] to-white px-6 py-16 shadow-sm;
+        @apply relative flex min-h-80 w-full items-center justify-center rounded-2xl border border-orange-100 bg-gradient-to-b from-[#FFF8F2] to-white px-6 py-12 shadow-sm;
+    }
+
+    .demo-stage__canvas > * {
+        @apply w-full max-w-xl;
     }
 }
