@@ -22,11 +22,13 @@
       <div class="pl-4 border-l border-gray-300"><%= d.technologies.to_a.join(', ') %></div>
     <% end %>
     <% if d.demo_urls.present? %>
-      <div class="h-8 font-bold text-right pr-4">デモ</div>
-      <div class="pl-4 markdown border-l border-gray-300">
-        <%= safe_join d.demo_urls.map {
-          link_to it[0], it[1], class: "link--demo", target: "_blank"
-        }, ", " %>
+      <div class="h-8 font-bold text-right pr-4 pt-1">デモ</div>
+      <div class="pl-4 border-l border-gray-300 flex flex-wrap gap-2 py-1">
+        <% d.demo_urls.each do |label, url| %>
+          <%= link_to label, url,
+                      class: "inline-flex items-center rounded-md bg-orange-50 px-3 py-1.5 text-sm text-orange-700 ring-1 ring-inset ring-orange-200 hover:bg-orange-100 active:translate-y-0.5",
+                      target: "_blank" %>
+        <% end %>
       </div>
     <% end %>
     <% if d.related_pages.present? %>

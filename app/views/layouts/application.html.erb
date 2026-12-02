@@ -10,19 +10,18 @@
 
   <%= yield :head %>
 
-  <!--  <link rel="manifest" href="/manifest.json">-->
-  <!--  <link rel="icon" href="/icon.png" type="image/png">-->
-  <!--  <link rel="icon" href="/icon.svg" type="image/svg+xml">-->
-  <!--  <link rel="apple-touch-icon" href="/icon.png">-->
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
 </head>
 
-<body class="relative">
+<body class="relative bg-[#FFFAF6]">
 <div id="page">
   <%= render "nav", show_data_reset: true %>
-  <div class="container container-lg mx-auto px-4 pt-8">
-    <div><%= content_for(:breadcrumbs) %></div>
+  <div class="mx-auto max-w-5xl px-4 pt-6 pb-16">
+    <div class="mb-4"><%= content_for(:breadcrumbs) %></div>
     <%= render 'variants_selector' %>
     <%= yield %>
   </div>

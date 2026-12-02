@@ -1,18 +1,19 @@
 import React from "react"
 
 export default function Layout({ title, description, children}: { title: string, description: string, children: React.ReactNode}) {
-  return (<div className="mx-auto px-4 my-6 sm:px-6 lg:px-8">
-      <div className="px-4 py-5 sm:px-6">
-        <h1 className="font-light text-6xl text-center">
+  return (
+    <section className="demo-stage" aria-label={title}>
+      <header className="demo-stage__header">
+        <h1 className="demo-stage__title">
           {title}
         </h1>
-        <p className="mt-6 leading-6 text-lg text-center">
+        <p className="demo-stage__description">
           {description}
         </p>
-      </div>
-      <div className="px-4 py-5 sm:p-6 h-96">
+      </header>
+      <div className="demo-stage__canvas">
         {children}
       </div>
-    </div>
+    </section>
   )
 }

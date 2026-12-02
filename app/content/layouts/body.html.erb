@@ -15,10 +15,9 @@
 
   <%= yield :head %>
 
-  <!--  <link rel="manifest" href="/manifest.json">-->
-  <!--  <link rel="icon" href="/icon.png" type="image/png">-->
-  <!--  <link rel="icon" href="/icon.svg" type="image/svg+xml">-->
-  <!--  <link rel="apple-touch-icon" href="/icon.png">-->
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
   <% if @view_transition %>
@@ -28,7 +27,7 @@
   <% end %>
 </head>
 
-<body>
+<body class="bg-white text-gray-800">
 <% not_found_unless_published!(current_page) %>
 <%= render 'nav',
            hide_back_button: current_page.data.hide_back_button,
