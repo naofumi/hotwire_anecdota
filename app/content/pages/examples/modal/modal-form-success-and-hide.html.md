@@ -1,5 +1,6 @@
 ---
 title: フォーム送信成功と後処理
+subtitle: 成功時に背景更新と閉じる処理を行う
 description: "モーダル内のフォーム送信成功時に、Turbo Streamsで背景とトーストを更新し、Stimulusでモーダルを閉じます。Turboが提供するdisabled、data-turbo-submits-with、aria-busyで待ちUIと二重送信対策を行い、レスポンス状態をイベントから読み取って後処理を分岐します。"
 layout: article
 order: 0010
@@ -24,7 +25,7 @@ descriptors:
 
 ---
 
-Hotwireで作成したモーダル中のフォームからリクエストを送信し、成功するところまでを解説します。下記のビデオのものになります。
+フォーム送信が成功したら、背景とトーストを更新し、モーダルを閉じます。
 
 ![modal.mov](content_images/modal-update.mov)
 <div class="text-sm font-bold">

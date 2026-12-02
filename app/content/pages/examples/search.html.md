@@ -1,5 +1,6 @@
 ---
 title: リアルタイム検索
+subtitle: 入力に応じて結果を部分更新する
 description: "入力に反応するリアルタイム検索を、Stimulusによるdebounce付きフォーム自動送信とTurbo Framesの部分更新で実装します。検索結果をクライアント状態へ保存せず、サーバ生成HTMLを一箇所へ反映し、Turboが付与するaria-busyをCSSで検知して待ちUIまで少ないコードで実現します。"
 section: Tips
 layout: article
@@ -23,7 +24,7 @@ descriptors:
 
 ---
 
-ここで作成するのはリアルタイム検索です。下記のビデオをご覧ください。
+入力に応じてフォームを送り、検索結果だけをTurbo Framesで差し替えます。
 
 ![realtime-search.mov](content_images/realtime-search.mov "mx-auto max-w-[600px]")
 

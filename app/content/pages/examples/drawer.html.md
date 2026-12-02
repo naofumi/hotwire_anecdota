@@ -1,5 +1,6 @@
 ---
 title: 引き出し
+subtitle: 離れたボタンと開閉状態を同期する
 description: "サーバから内容を取得する引き出しUIをTurbo FramesとStimulusで実装し、離れたボタンとの状態同期を解説します。広いControllerでValuesを共有する方法と、Controllerを分割してZustandを使う方法を比較し、状態、renderの流れやCSSによる表示制御を整理します。"
 layout: article
 order: 80
@@ -32,7 +33,7 @@ descriptors:
 
 ![drawer.mov](content_images/drawer.mov "mx-auto mt-8")
 
-##考えるポイント --- points-to-consider
+## 考えるポイント --- points-to-consider
 
 * サーバとの非同期通信
   * 引き出しの中身を表示するのに使用する。Turboを使用します。
@@ -43,7 +44,7 @@ descriptors:
   * Stimulus版ではStimulusのValuesを使用します。引き出しと開閉トリガーボタンでステートを共有するために、各要素を内包するだけの**広い範囲をカバーするStimulus controller**を使用します。
   * Zustand版でもStimulusのValuesを使用します。ただし引き出しと開閉トリガーボタンを別controllerで管理するため、**２つのStimulus Controller間でstateを共有する必要があります**。そのために別途Zustandのstateと同期させます。
 
-![StimlusとZustandの組み合わせ](content_images/stimulus-zustand.webp "mx-auto mt-8")
+![StimulusとZustandの組み合わせ](content_images/stimulus-zustand.webp "mx-auto mt-8")
 
 なお今回のデモではアクセシビリティ等の考慮はあまり行っていません。
 
@@ -306,7 +307,7 @@ export default class extends Controller {
 ```
 
 * Stimulus版とほとんど同じです。接続先のStimulus controllerが`SlideDrawerController`ではなく、`SlideDrawerTriggerController`だという点だけが異なります。
-* Stimlus版では`SlideDrawerController`が１つだけあったのが、`SlideDrawerZustandController`と`SlideDrawerTriggerController`の２つになったのが違いです。
+* Stimulus版では`SlideDrawerController`が１つだけあったのが、`SlideDrawerZustandController`と`SlideDrawerTriggerController`の２つになったのが違いです。
 
 ### 引き出しの中身（Zustand版） --- zustand-contents
 

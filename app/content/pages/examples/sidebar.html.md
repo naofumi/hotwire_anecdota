@@ -1,5 +1,6 @@
 ---
 title: サイドバーメニュー
+subtitle: 遷移後もDOMの開閉状態を保つ
 description: "ページ遷移後も開閉状態を維持するサイドバーを、Turboのdata-turbo-permanentとStimulusで実装します。Reactのように状態データから毎回再描画する方法と、DOMそのものを保持する方法を比較し、Turboが画面を独立した領域として扱い、少ないコードでブラウザ状態を保てることを示します。"
 layout: article
 order: 60
@@ -17,7 +18,7 @@ descriptors:
     - ["デモ", "/components/sidebar"]
 ---
 
-作りたいの下記のUIです。
+ページ遷移後も、サイドバーの開閉状態をDOMごと残します。
 
 ![sidebar.mov](content_images/sidebar.mov)
 

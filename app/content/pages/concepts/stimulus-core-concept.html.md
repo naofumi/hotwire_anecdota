@@ -1,5 +1,6 @@
 ---
 title: Stimulusのコア・コンセプト
+subtitle: Controller・Action・Targetの三点
 description: "Stimulusの核となるController、Action、Targetの役割と、イベントから画面更新までの流れを整理します。通常はHTMLを生成せず、サーバが描画したDOMへ動作を加えること、状態はValuesやHTMLなど適切な場所に保持でき、他のJavaScriptライブラリとも共存できることを解説します。"
 layout: article
 order: 120
@@ -29,7 +30,7 @@ published: true
 * ステートはHTML要素に持たせます
 
 <span class="italic">
-**補足:** Stimlus Controllerには[Values](https://stimulus.hotwired.dev/reference/values)が用意されており、ステート管理ができます。したがって「StimulusはステートをHTML要素に持たせないといけない」ということではなく、**「ステートはどこに持っても良い」**と考えた方が良いでしょう。
+**補足:** Stimulus Controllerには[Values](https://stimulus.hotwired.dev/reference/values)が用意されており、ステート管理ができます。したがって「StimulusはステートをHTML要素に持たせないといけない」ということではなく、**「ステートはどこに持っても良い」**と考えた方が良いでしょう。
 </span>
 
 ## Reactを含めた他のライブラリと一緒に使う --- use-with-other-libraries
