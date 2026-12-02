@@ -15,7 +15,7 @@ published: true
       <h1 class="text-5xl font-thin tracking-tighter">コンテンツ一覧</h1>
     </div>
 
-    <div class="mt-12 grid grid-cols-3 gap-6 auto-rows-fr">
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 md:auto-rows-fr">
       <a href="/introduction" class="block bg-gray-50 border-none rounded-lg shadow hover:opacity-80 cursor-pointer active:translate-y-0.5">
         <%= image_tag "content_images/pexels-jakubzerdzicki-20943579.webp",
                       style: "view-transition-name: introduction",
@@ -23,7 +23,7 @@ published: true
                       class: "w-full aspect-square object-cover mb-4 rounded-t-lg" %>
         <div class="p-2">
           <h2 class="text-2xl font-thin">Hotwireの概要</h2>
-          <p class="text-lg text-gray-600 font-light mt-4">Hotwireで何ができるかやそのメリット、およびHotwireがなぜ簡単かを解説します。</p>
+          <p class="text-lg text-gray-600 font-light mt-4">HotwireでどんなUIが作れるか、なぜ単純に見えるのかを、デモを読む前の地図として整理します。</p>
         </div>
       </a>
       <a href="/examples" class="block bg-gray-50 border-none rounded-lg shadow hover:opacity-80 cursor-pointer active:translate-y-0.5">
@@ -33,7 +33,7 @@ published: true
                       class: "w-full aspect-square object-cover mb-4 rounded-t-lg" %>
         <div class="p-2">
           <h2 class="text-2xl font-thin">Hotwireの使用例</h2>
-          <p class="text-lg text-gray-600 font-light mt-4">Hotwireの使用例や使用場面を紹介します。</p>
+          <p class="text-lg text-gray-600 font-light mt-4">トグル、サイドパネル、モーダルなど、実際に動く画面を開きながら実装パターンを確認します。</p>
         </div>
       </a>
       <a href="/concepts" class="block bg-gray-50 border-none rounded-lg shadow hover:opacity-80 cursor-pointer active:translate-y-0.5">
@@ -43,11 +43,12 @@ published: true
                       class: "w-full aspect-square object-cover mb-4 rounded-t-lg" %>
         <div class="p-2">
           <h2 class="text-2xl font-thin">Hotwireの考え方</h2>
-          <p class="text-lg text-gray-600 font-light mt-4">Hotwireの考え方や関連話題を紹介します。</p>
+          <p class="text-lg text-gray-600 font-light mt-4">どこから作り始め、状態や画面更新をどう分けるか。デモの背後にある設計の話です。</p>
         </div>
       </a>
     </div>
 
+    <%= render "learning_path" %>
 
     <!-- Hide this for now -->
     <div class="sm:columns-2 lg:columns-3 mt-24 max-w-4xl lg:max-w-5xl mx-auto gap-6 hidden">
