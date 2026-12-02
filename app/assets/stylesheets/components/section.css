@@ -1,6 +1,6 @@
 @layer components {
     .section__key-image {
-        @apply rounded-2xl flex-1 bg-cover bg-center flex flex-col justify-center items-center;
+        @apply min-h-48 w-full rounded-2xl flex-1 bg-cover bg-center flex flex-col justify-center items-center px-4 py-10 md:min-h-0;
     }
 
     .section__key-image--introduction {
@@ -17,10 +17,10 @@
     }
 
     .section__title {
-        @apply text-4xl font-normal text-white text-shadow-md/30 text-shadow-gray-600;
+        @apply text-4xl font-normal text-white text-shadow-md/30 text-shadow-gray-600 text-center;
     }
 
     .section__subtitle {
-        @apply mt-8 text-xl text-white text-shadow-md/30 text-shadow-gray-600 mx-12;
+        @apply mt-8 text-xl text-white text-shadow-md/30 text-shadow-gray-600 mx-4 text-center md:mx-12;
     }
 }
