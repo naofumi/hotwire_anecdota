@@ -28,7 +28,7 @@ Drive の次の一歩です。一覧全体ではなく、「いいね」ボタ�
 - まだ楽観的ではないので、サーバ応答までは見た目は変わらない
 - Drive か Streams かの選択はサーバ側で決まる → [サーバから見たFramesとStreams](/concepts/server-perspective-frames-vs-streams)
 
-## Turbo Stream版の特徴
+## Turbo Stream版の特徴 --- turbo-stream-traits
 
 - 同期的に変更させたい場所だけを再描画します。
     - 再描画箇所以外のUIステート(スクロール位置など)は維持されます。

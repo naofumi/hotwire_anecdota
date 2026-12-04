@@ -29,15 +29,6 @@ descriptors:
 * 流れは **Action → Values → Targets**（[Stimulus Controllerの構造](/concepts/stimulus-typical-structure)）
 * HTML 生成を Controller に寄せすぎない → [HTML生成を避ける理由](/concepts/why-avoid-rendering-html-in-stimulus)
 
-## 概略 --- introduction
-
-* 各オプションごとの製品価格および製品オプションの初期値をStimulus Controllerにあらかじめ渡す必要があります。Stimulusの[Values](https://stimulus.hotwired.dev/reference/values)を使うと、HTMLの`data-*`属性でサーバから値を渡すことができます
-* オプションが選択されるとStimulus Controllerのactionが呼び出され、actionの中でStimulusのValueステートを更新します
-* Valueが更新されると自動的にコールバックが呼び出されますので、その中で`#render`を実行します
-* `#render`はtargetとして指定されているHTML要素を更新します
-
-Action → Values → Targets と情報が流れます。React に近い単方向で、Values を中心に Target を更新します。
-
 ## コード --- code
 
 ### Stimulus Controllerの接続と初期データの受け渡し --- stimulus-initialization-and-data-transfer

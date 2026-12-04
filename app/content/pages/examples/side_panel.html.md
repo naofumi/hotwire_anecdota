@@ -67,7 +67,7 @@ descriptors:
     ...
 ```
 
-* `data: {turbo_frame: "user-profile"}` (`data-turbo-frame="user-profile"`)により、リンクをクリックした際のレスポンスが`<turbo-frame id="user-profile">`に挿入されるように**クライアント側から指示をしています**。
+* `data-turbo-frame="user-profile"` で、挿入先をクライアント側から指定する
 
 ### サーバからのレスポンス --- turbo-frame-server-response
 
@@ -81,10 +81,7 @@ descriptors:
 ...
 ```
 
-* Turbo Frameの大きな特徴は、layoutなどの余計なもの（使わないもの）がレスポンスに含まれていても問題ない点です。（今回はこの機能を利用していません）
-   * 余計な箇所は無視されます。
-   * `<turbo-frame id="user-profile">`だけが切り出され、画面の部分更新に使用されます。
-   * 部分更新専用のエンドポイントを作りたくない時に便利です。
+* レスポンスに layout など余分があっても、`id="user-profile"` の Frame だけが使われる（専用エンドポイントを増やしたくないときに便利）
 
 ## Turbo Streams版 --- turbo-streams
 
@@ -131,7 +128,7 @@ descriptors:
 -->
 ```
 
-* サーバが**どのDOM要素に対して(id)**、**どのような操作をするか(update)**を行うかを指定します。
+* サーバが「どの DOM に」「どんな操作（update）を」するかを決める
 
 ## React版 --- react
 
@@ -200,11 +197,11 @@ function UserProfile({userId}) {
 }
 ```
 
-* Reactの場合は、イメージとしては画面の部分更新をしているというよりは、クリックのたびに全てを再レンダリングし、変更された箇所だけを画面に反映させる感じになります。**分けている**感覚が薄いコードになります。
+* 部分更新というより、クリックのたびに再レンダーし差分だけ画面へ出す。枠と中身を分けている感覚は薄い
 
 ## jQuery版 --- jquery
 
-下記のServer Generated JavaScript Response版とともに、Hotwireが公開される前の2020年ごろまで、Ruby on Railsフロントエンドでよく使用されていた方法です。
+SJR 版と並び、Hotwire 以前（〜2020 頃）の Rails フロントでよく使われた形です。
 
 ### サイドパネルの枠 --- jquery-side-panel
 
@@ -271,13 +268,11 @@ function init(el: HTMLElement) {
 </div>
 ```
 
-* Turbo Frames同様、サーバからのレスポンスを使って**どのように画面の部分更新をするかは全てクライアント側のjQueryが決めています**ので、サーバからは表示内容だけを返信しています。
+* Frames と同様、更新手順はクライアント（jQuery）が決め、サーバは表示 HTML だけ返す
 
 ## Server Generated JavaScript Response版 --- sjr
 
-[RailsのUJS (Unobtrusive JavaScript)](https://github.com/rails/rails-ujs)([jQuery版](https://github.com/rails/jquery-ujs))を使用する方法です。[Server-generated JavaScript Responsesのポスト](https://signalvnoise.com/posts/3697-server-generated-javascript-responses)でDHHが詳しく解説しています。
-
-上記のjQuery版とともに、Hotwireが公開される前の2020年ごろまで、Ruby on Railsフロントエンドでよく使用されていた方法です。
+[Rails UJS](https://github.com/rails/rails-ujs)（[jQuery版](https://github.com/rails/jquery-ujs)）を使う方法。[DHH の解説](https://signalvnoise.com/posts/3697-server-generated-javascript-responses)も参照。jQuery 版と同じく Hotwire 以前の定番でした。
 
 ### サイドパネルの枠 --- sjr-side-panel
 
@@ -319,10 +314,10 @@ frame.innerHTML = "<%= j render 'show', user_profile: @user_profile %>";
 * Railsのerbを使ってJavaScriptを記述しています。(拡張子が`.js`)
 * `frame.innerHTML`を使って、`app/views/users/user_profiles/_show.html.erb` partialの中身をサイドパネル枠の中に挿入しています。
    * `#j`は[JavaScript用にエスケープするヘルパー](https://api.rubyonrails.org/classes/ActionView/Helpers/JavaScriptHelper.html#method-i-escape_javascript)です。 
-* Turbo Streams同様、**サーバがどのDOM要素に対して("#user-profile")、どのような操作をするか(innerHTMLに代入)を行うかを指定します**。
+* Streams と同様、サーバが対象 DOM（`#user-profile`）と操作（`innerHTML`）を決める
 
 ## まとめ --- summary
 
-* Hotwireは"HTML over the wire"というぐらいなので、画面の部分更新をする際にサーバからHTMLが返ってくるのが大きな特徴です。
-* ただしHTMLを返すと言っても、Ruby on Railsは20年間の間に様々な手法を試してきました(ここで紹介できてなかったものもまだあります)。HotwireのTurbo FramesおよびTurbo Streamsはこの知見の上に進化してきたものです。
-* Turbo FramesとTurbo Streamsの違いについては、[Turbo FramesとTurbo Streamsの違い](/concepts/server-perspective-frames-vs-streams)でも紹介しています。
+* Hotwire の部分更新はサーバから HTML（または Streams）が返るのが特徴
+* Rails は長年いくつかの手法を試してきた。Frames / Streams はその延長線上
+* クライアント決定 vs サーバ決定の整理は [FramesとStreamsの違い](/concepts/server-perspective-frames-vs-streams) へ

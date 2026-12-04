@@ -30,7 +30,7 @@ descriptors:
 - HTML の `input` はもともと楽観的で、操作結果を直ちに画面へ反映する[^optimistic-elements]
 - 待ち時間の感じ方は [Turboとネットワーク遅延](/concepts/turbo-network-lag) とセットで読むとわかりやすい
 
-## Optimistic UI版の特徴
+## Optimistic UI版の特徴 --- optimistic-traits
 
 - サーバとのデータ通信方法はTurbo Streams版と同じにしています。ただしTurbo Streamsを使う必要性はなく、Turbo Drive版とも問題なく組み合わせることができます。
 - 楽観的UIは、リクエスト送信と同時に画面表示を変えるだけです。今回は次の二つで行います。

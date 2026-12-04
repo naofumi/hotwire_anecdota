@@ -30,18 +30,11 @@ descriptors:
 
 ![modal-dialog-show.png](content_images/modal-dialog-show.png "max-w-full")
 
-* **今回はモーダルの内容をサーバから非同期通信で取得します**。
-   * モーダルは画面の一部分だけを覆いますので、Turbo Drive, Turbo Frames, Turbo Streamsのうち、部分置換ができるTurbo FramesかTurbo Streamsから選択します。
-   * モーダルそのものは一つの「枠」になっています。Turbo FramesとTurbo Streamsのどっちを選択するべきかですが、複数箇所を更新する必要がありませんので、ここではTurbo Framesを選択します
-* Turboはネットワーク通信です。したがって**ネットワーク遅延を想定する必要があります**
-   * ネットワーク待ちであることをユーザに伝えるために、ボタンをクリックした瞬間にモーダルを開き、「ロード中」の画面を表示します。
-   * すぐに画面が反応してモーダルを表示する必要がありますのでStimulusを使用します。サーバレスポンスを待っていると数百ms待たされる可能性が高いので、ユーザはモッサリしたUI/UXだと感じてしまいます。
-   * モーダル表示アニメーションも用意します（今回は下から浮いてくる感じにしました）
-* モーダルのインタラクションは意外と複雑ですので、Stimulus Valuesステートを使います。[^stimulus_state]
-* モーダルを表示させるボタンと実際のモーダルの間の通信は**Stimulus controller間通信機能**を使います
-   * モーダル自身を制御するModalDialogController、およびモーダルを遠隔的に制御するModalDialogTriggerControllerの２つを用意します
-   * Outlet機能を使い、controller間通信をします 
-*  完璧なアクセシビリティは目指しませんが、ESCキーによってモーダルを閉じたり、[`inert`を使って裏の画像を制御できないようにする](https://developer.mozilla.org/ja/docs/Web/API/HTMLElement/inert)などの工夫は実施します
+* 中身はサーバから非同期取得。枠は一つなので Frames（複数箇所更新が要るなら Streams）
+* 遅延を想定する。クリック直後にモーダルを開き「ロード中」を出し、開く動きは Stimulus + アニメで足す
+* 操作が絡むので Values で集中管理する[^stimulus_state]
+* トリガーとモーダルが離れているので、ModalDialogController / ModalDialogTriggerController を Outlet でつなぐ
+* 完全な a11y は目指さないが、ESC 閉じと [`inert`](https://developer.mozilla.org/ja/docs/Web/API/HTMLElement/inert) で背面操作を止める
 
 [^stimulus_state]: StimulusではしばしばDOMにステートを持たせますが、この方法はスパゲッティコードを生む危険性があり、複雑な場合はお勧めしません。複雑な場合は[Stimulus values](https://stimulus.hotwired.dev/reference/values)でステートを持たせて、[Mediator pattern](https://refactoring.guru/ja/design-patterns/mediator)のように集中管理させるべきです。 
 
@@ -69,9 +62,8 @@ descriptors:
 </html>
 ```
 
-* これはメインのレイアウトページです。一番`<body>`タグに近いところです
-* モーダルのHTMLはここの直下に配置します（`modal_dialog` partialとして）
-* またページのメインコンテンツは`<div id="page">`内に配置します。これはモーダルが表示された時に背面になり、黒い幕で隠される部分です。
+* レイアウトの `<body>` 直下に `modal_dialog` を置く
+* メインは `#page`。モーダル表示時は背面として隠す
 
 ### モーダルの枠 --- modal-frame
 

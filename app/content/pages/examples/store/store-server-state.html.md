@@ -32,13 +32,6 @@ descriptors:
 * 楽観的な見た目は radio + CSS、ホバー補助は Stimulus で足せる
 * 通信はあるが、三種のなかではいちばん単純になりやすい
 
-## 概略 --- overview
-
-* オプションが選択されるたびにサーバにリクエストを送信します。
-* サーバは再計算された価格等をすべて反映したHTMLを返してきます(Turbo Streams)。
-* Turbo StreamsはレスポンスのHTMLを画面に反映させ、新しい状態の価格等を表示します。
-* この際、単にHTMLを置換するのではなく、Morphing(差分検出処理)を行い、ブラウザステートを維持します。これはReactが再レンダリングのたびに行うものと同じ考えです。
-
 ## コード --- server-state-code
 
 ### IphonesController#show コントローラアクション --- show-controller
@@ -62,8 +55,8 @@ class IphonesController < ApplicationController
 end
 ```
 
-* `IphonesController#show`をエンドポイントとします
-* `@iphone`インスタンスは`Iphone`オブジェクトのインスタンスです。今回はDBを使わずに、ステートはすべて`session`で管理します。そのため`Iphone`インスタンスは`session`を使って初期化します。
+* エンドポイントは `IphonesController#show`
+* DB は使わず、選択状態は `session`。`Iphone` は session から初期化する
 
 ### Iphone.rb モデル --- iphone-model
 
@@ -140,11 +133,10 @@ class Iphone
 end
 ```
 
-* `Iphone`クラスには注文状況とそこから導出される関連情報を収めています。
-    * どこまでオプションを入力したかをステートマシン的に管理しています(`#color_enterable?` `#ram_enterable?`)。
-    * model, color, ram等のオプションをセットするメソッドを用意しています (`#[...]=`)。
-    * 色の名前や画像URLを算出する処理は販売されている製品のバリエーションを管理する`Iphone::Catalog`クラスに移譲しています (`#color_name` `image_path`)。
-    * 価格情報を算出する処理も`Iphone::Catalog`クラスに移譲しています(`#pricing`)。
+* 注文状況と導出情報を `Iphone` に集約
+  * 入力進捗は `#color_enterable?` / `#ram_enterable?` のような状態遷移
+  * オプションの setter / getter
+  * 色名・画像・価格は `Iphone::Catalog` へ委譲（`#color_name` / `#image_path` / `#pricing`）
 
 ### iPhoneモデルオプション選択 view --- iphone-model-select-view
 
@@ -189,10 +181,10 @@ end
 <% end %>
 ```
 
-* オプションは`app/views/iphones/_option.html.erb`の中で`radio_button_tag`として実装しています。`radio`を使いますので、楽観的UIはブラウザネイティブのものが使えます
-* `radio_button`が変更されたら`onchange`でformをsubmitします。本来ならばStimulus Controllerを作って、それを呼び出すべきかもしれません。しかしこれぐらいに簡単な場合はさすがに面倒なので、私はインラインJavaScriptで済ませることも多いです
-* 製品オプションは選択されると、<span class="text-blue-600">青い</span>枠がつきます。これはCSSの`has-[:checked]:border-blue-500`で処理されます。`radio_button`の`check`は楽観的に入りますので、この枠も楽観的UIです
-* formは`app/views/iphones/_iphone.html.erb`に記されている普通の`form_with`で実装しています。Turboがインストールされていますので、submitされると非同期でサーバにリクエストを送信します
+* オプションは `_option` partial の `radio_button_tag`。radio なので選択の見た目はネイティブに即時反映される
+* 変更時は `onchange` で `requestSubmit()`（短いのでインライン JS でも可）
+* 選択枠は `has-[:checked]:border-blue-500`（青は製品 UI の強調色）
+* 外側は通常の `form_with`。Turbo により submit は非同期になる
 
 ### IphonesController#create コントローラアクション --- create-controller
 
@@ -218,9 +210,7 @@ class IphonesController < ApplicationController
 end
 ```
 
-* formのsubmitは`IphonesController#create`に来ます
-* ここで`@iphone` (`Iphone`クラスのインスタンス)に`params`が渡され、ブラウザで選択されたオプションがsessionに反映されます
-* 最後に`turbo_streams`で応答しています。これは規約に従って`create.turbo_stream.erb`をテンプレートとして使用します
+* submit 先は `#create`。params を `@iphone` に渡し session を更新し、`create.turbo_stream.erb` で応答する
 
 ### create後のTurbo Stream --- create-turbo-stream
 
@@ -230,9 +220,8 @@ end
 <% end %>
 ```
 
-* Turbo Streamの中ではHTML上のidが`iphone`の場所に、partialの`iphone`を入れ替えています。`iphone` partialはフォーム全体をカバーしています。つまり更新された内容でフォーム全体を描き直しています
-* `method: "morph"`をしていますので、単純にDOMを新しいものと入れ替えるのではなく、差分を検知した上で変更された箇所だけを入れ替えます。ブラウザのステートをなるべくそのままにしますので、よりスムーズなUI/UXになります
-    * Turbo Streamsは個別の小さい範囲を書き換えるのによく使いますが、今回のように大きい範囲を書き直すときも使えます。その方がコードが簡略化されます。その場合は一般的にMorphingを使ってブラウザステートを維持すると良いでしょう 
+* `id="iphone"` の範囲を `iphone` partial で差し替え（フォーム全体の再描画）
+* `method: "morph"` で差分更新し、ブラウザ状態を保つ。広い範囲を Streams で書き直すときも Morphing と相性が良い
 
 ### カラーオプションをホバーした時 --- hover-on-color
 
