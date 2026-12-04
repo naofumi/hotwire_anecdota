@@ -24,7 +24,7 @@ descriptors:
 
 ---
 
-入力に応じてフォームを送り、検索結果だけをTurbo Framesで差し替えます。
+入力のたびにフォームを送り、結果だけをTurbo Framesで差し替えます。検索結果をクライアント状態に溜めず、サーバが返すHTMLを一箇所へ載せ替えます。
 
 ![realtime-search.mov](content_images/realtime-search.mov "mx-auto max-w-[600px]")
 

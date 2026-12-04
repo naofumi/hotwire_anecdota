@@ -24,11 +24,9 @@ descriptors:
     - /concepts/jquery-issues
 ---
 
-カルーセルはよく使われるUIウィジェットで広く使われているライブラリも存在します。最近はCSSでもかなり作れるようになっています。しかしここではStimulusによるステート管理の勉強として、自作したカルーセルを紹介します。
+前後移動とページ選択が同じ「現在ページ」を共有するカルーセルを、Stimulus Valuesで集中管理します。ライブラリやCSSだけに任せるのではなく、状態の流れを追うための小さな実装です。
 
-下記のようなUIになります。
-
-![carousel.mov](content_images/carousel.mov)
+![carousel.mov](content_images/carousel.mov "mx-auto max-w-full")
 
 ## 考えるポイント --- points-to-consider
 

@@ -31,12 +31,12 @@
                       alt: "logo" %>
       </div>
       <div class="h-14 grow flex pl-6 items-center">
-        <%= link_to "---", "", class: "block mr-6 hover:text-blue-500" %>
-        <%= link_to "---", "", class: "block mr-6 hover:text-blue-500" %>
-        <%= link_to "---", "", class: "block mr-6 hover:text-blue-500" %>
-        <%= link_to "---", "", class: "block mr-6 hover:text-blue-500" %>
-        <%= link_to "Stimulus Values版", "?variant=stimulus_values", class: class_names("block mr-6 hover:text-blue-500", {"text-blue-600 font-bold": request.variant.include?(:stimulus_values)}) %>
-        <%= link_to "Zustand版", "?variant=zustand", class: class_names("block mr-6 hover:text-blue-500", {"text-blue-600 font-bold": request.variant.include?(:zustand)}) %>
+        <%= link_to "---", "", class: "block mr-6 hover:text-orange-500" %>
+        <%= link_to "---", "", class: "block mr-6 hover:text-orange-500" %>
+        <%= link_to "---", "", class: "block mr-6 hover:text-orange-500" %>
+        <%= link_to "---", "", class: "block mr-6 hover:text-orange-500" %>
+        <%= link_to "Stimulus Values版", "?variant=stimulus_values", class: class_names("block mr-6 hover:text-orange-500", {"text-orange-600 font-bold": request.variant.include?(:stimulus_values)}) %>
+        <%= link_to "Zustand版", "?variant=zustand", class: class_names("block mr-6 hover:text-orange-500", {"text-orange-600 font-bold": request.variant.include?(:zustand)}) %>
       </div>
     </nav>
     <div><%= content_for(:breadcrumbs) %></div>
