@@ -2,17 +2,16 @@
 
 <% content_for(:title, title) %>
 
-<div class="mx-auto px-4 my-6 sm:px-6 lg:px-8">
-  <div class="px-4 py-5 sm:px-6">
-    <h1 class="font-light text-6xl text-center">
+<section class="demo-stage" aria-label="<%= title %>">
+  <header class="demo-stage__header">
+    <h1 class="demo-stage__title">
       <%= title %>
     </h1>
-    <p class="mt-6 leading-6 text-lg text-center">
+    <p class="demo-stage__description">
       <%= description %>
     </p>
-  </div>
-  <div class="px-4 py-5 sm:p-6 h-96">
+  </header>
+  <div class="demo-stage__canvas">
     <%= yield %>
   </div>
-</div>
-
+</section>

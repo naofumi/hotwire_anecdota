@@ -2,6 +2,7 @@
 title: 簡単なCRUD
 layout: article
 order: 500
+published: false
 ---
 
 HotwireはCRUDが得意です。その便利機能を紹介します。

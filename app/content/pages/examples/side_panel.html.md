@@ -1,5 +1,6 @@
 ---
 title: サイドパネル
+subtitle: 更新方法を誰が決めるかを比較する
 description: "サーバから取得した内容を表示するサイドパネルを、Turbo、React、jQuery、Rails UJSで比較します。HTML、JSON、JavaScriptというレスポンス形式と、更新箇所をクライアントかサーバのどちらが決めるかを対比し、Hotwireが従来のRails技術から進化した位置付けを示します。"
 section: Components
 layout: article
@@ -26,9 +27,7 @@ descriptors:
 
 ---
 
-ここで作成するUIは下記のものです。
-
-様々な技術で実装し、Hotwireの特徴を見ていただくのが目的です。
+同じサイドパネルを複数の技術で実装し、更新方法を誰が決めるかを比較します。
 
 ![Side Panel](content_images/side-panel.mov "mx-auto")
 

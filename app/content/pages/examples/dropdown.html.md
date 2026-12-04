@@ -1,5 +1,6 @@
 ---
 title: ドロップダウン
+subtitle: 開閉とキーボード操作をStimulusで扱う
 description: "サーバ通信を使わないドロップダウンメニューをStimulusで実装し、開閉状態、キーボード操作、フォーカス移動、外側クリックなどの処理を整理します。HTMLとCSSに表示を任せ、Controllerはイベントとaria属性を扱う構造を通じて、小さなUIウィジェットをアクセシブルかつ再利用可能に作る考え方を示します。"
 layout: article
 order: 30
@@ -23,7 +24,7 @@ descriptors:
     - /concepts/stimulus-core-concept
 ---
 
-ここで作るのは次のようなUIです。
+サーバ通信なしで、開閉とキーボード操作をStimulusに任せるドロップダウンです。
 
 ![dropdown.mov](content_images/dropdown.mov "mx-auto max-w-[500px]")
 
@@ -36,7 +37,7 @@ descriptors:
    1. UI要素は大きく、ボタン（顔のアイコン）と表示されるメニューがあります
    2. 表示されるメニューからマウスが離れるとメニューが消えますが、これも制御対象になります
    3. したがって顔のアイコンとメニュー自身の双方を囲むStimulus Controllerを用意します
-3. ステートを変更するActionはマウスのホバー状態のだけで単純です。またまたメニューの表示・非表示の際に`aria-expanded`を変更するべきです。このようなシンプルなケースでは、[Stimulusの`Values`ステート](https://stimulus.hotwired.dev/reference/values)を使わずに、`aria-expanded`だけで十分に管理できそうです。
+3. ステートを変更するActionはマウスのホバー状態のだけで単純です。またメニューの表示・非表示の際に`aria-expanded`を変更するべきです。このようなシンプルなケースでは、[Stimulusの`Values`ステート](https://stimulus.hotwired.dev/reference/values)を使わずに、`aria-expanded`だけで十分に管理できそうです。
 
 ## コード (Stimulus版) --- code-stimulus
 

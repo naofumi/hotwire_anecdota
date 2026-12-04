@@ -1,0 +1,29 @@
+<nav class="learning-path mt-16 border-t border-orange-200/70 pt-10" aria-label="学習の進め方">
+  <h2 class="text-2xl font-thin tracking-tight text-gray-800">まずはこの順で</h2>
+  <p class="mt-2 max-w-2xl text-base font-light text-gray-600">
+    サイトの狙いを掴み、動くUIを一つ触り、作り方の考え方へ進みます。
+  </p>
+  <ol class="mt-8 space-y-5 md:space-y-4">
+    <li class="flex gap-3 text-base font-light text-gray-700">
+      <span class="mt-0.5 w-6 shrink-0 text-sm font-normal text-orange-600" aria-hidden="true">1</span>
+      <span>
+        <%= link_to "このサイトについて", "/introduction/about_this_site", class: "text-orange-600 underline decoration-orange-200 underline-offset-2 hover:text-orange-500" %>
+        で、デモとコードをどう読むかを確認します。
+      </span>
+    </li>
+    <li class="flex gap-3 text-base font-light text-gray-700">
+      <span class="mt-0.5 w-6 shrink-0 text-sm font-normal text-orange-600" aria-hidden="true">2</span>
+      <span>
+        <%= link_to "トグルのデモ", "/examples/toggle", class: "text-orange-600 underline decoration-orange-200 underline-offset-2 hover:text-orange-500" %>
+        を開き、Stimulusとブラウザ標準の見え方を比べます。
+      </span>
+    </li>
+    <li class="flex gap-3 text-base font-light text-gray-700">
+      <span class="mt-0.5 w-6 shrink-0 text-sm font-normal text-orange-600" aria-hidden="true">3</span>
+      <span>
+        <%= link_to "HotwireはMPAから作る", "/concepts/how-to-start", class: "text-orange-600 underline decoration-orange-200 underline-offset-2 hover:text-orange-500" %>
+        で、段階的にUIを足していく進め方を読みます。
+      </span>
+    </li>
+  </ol>
+</nav>

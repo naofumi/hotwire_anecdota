@@ -3,6 +3,7 @@ title: コンポーネントの粒度
 description: "見た目とインタラクションを一体化するReactと、それらを分離するHotwireの違いから、Stimulus Controllerの適切な粒度を考察します。再利用性だけを追わず、ウィジェット、フォーム、ページ全体など、ステートの共有範囲とコードの理解しやすさに応じて柔軟に分割する方法を提案します。"
 layout: article
 order: 500
+published: false
 ---
 
 ## 視覚的とインタラクションのコンポーネント粒度

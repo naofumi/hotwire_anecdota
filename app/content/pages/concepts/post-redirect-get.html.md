@@ -1,5 +1,6 @@
 ---
 title: POST/Redirect/GETパターンと高速化
+subtitle: 非GET後のURL整合を保つ定石
 description: "Turbo DriveとTurbo Framesが非GETフォーム送信後にPOST、Redirect、GETを要求する理由を、URL整合性や再送信防止の観点から解説します。通信が二往復になる性能上の欠点も整理し、開発初期は定石に従い、必要な箇所だけTurbo Streamsで最適化する実践的な進め方を提案します。"
 layout: article
 order: 330
@@ -18,7 +19,7 @@ published: true
   * **[POST/Redirect/GETパターンはブラウザのリロードによる多重送信を防いでくれます](https://poco-tech.com/posts/spring-boot-introduction/post-redirect-get-pattern/)**ので、古くから定石的な扱いでした。[^next-js-prg]
   * 非同期のform送信を行うHotwire Turbo Driveでは多重送信の心配はほとんどありませんが、[`<form>`送信後のURLが不整合になる可能性があります](https://turbo.hotwired.dev/handbook/drive#redirecting-after-a-form-submission)。URL(`document.location.href`)の整合性を保ためにPOST/Redirect/GETパターンを強制しています。[^double-submission] [^url-integrity]
   * なお400系ではレスポンスを普通に表示します。そのためバリデーションエラーの表示は通常通りに行えます。  
-     * Hotwire以前はまでは、バリデーションエラーに対してstatus 200を返しても問題ありませんでした。しかしHotwire以降ではstatus 400系(通常は422)を返さないとエラーページが表示してくれなくなりました。
+     * Hotwire以前までは、バリデーションエラーに対してstatus 200を返しても問題ありませんでした。しかしHotwire以降ではstatus 400系(通常は422)を返さないとエラーページが表示してくれなくなりました。
 * ただしTurbo StreamsはPOST/Redirect/GETパターンに従う必要はありません。Turbo StreamsはURL (`document.location.href`)に影響しないためです。 
 
 [^next-js-prg]: Next.jsのserver actionも、内部処理には多少の違いはあるものの、[POST/Redirect/GETのパターンを使います](https://nextjs.org/docs/app/getting-started/mutating-data#redirect-after-a-mutation)。

@@ -1,5 +1,6 @@
 ---
 title: モーダル
+subtitle: FramesとStreamsで実用的なモーダルを組む
 description: "Hotwireでアクセシブルなモーダルを構築し、Turbo Framesによる内容取得、Turbo Streamsによるフォーム結果の反映、Stimulusによる表示制御を解説します。待ちUI、フォーカス、アニメーション、成功時の背景更新とトースト、失敗時のエラー表示まで、実用的なCRUDの設計を扱います。"
 layout: article
 order: 150
@@ -26,12 +27,12 @@ descriptors:
     - /concepts/server-perspective-frames-vs-streams
 ---
 
-ここではモーダルダイアログの実装を紹介します。
+モーダルの表示、フォーム送信、成功／失敗時の後処理までを、Hotwireで組み立てます。
 
-* [HTMLネイティブの`dialog`](https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog)を使わずに、ゼロからHotwireで作成します。HotwireにおけるJavaScriptの考え方やUI/UXに対する考え方を紹介するためです。HTMLネイティブなものは別途紹介予定です。
+* [HTMLネイティブの`dialog`](https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog)は使わず、TurboとStimulusで組み立てます。ここではHotwire側の設計を追うことを優先しています。
 * JavaScriptをほとんど使わないような**簡易的モーダル**の実装ではありません。JavaScriptを使い、アクセシビリティにも配慮したモーダルを作ります。
-* あえて難しめのモーダルを作ることで、Hotwireのコツを少し紹介していきたいと思います。
-* 複数のページに跨って紹介していきます。上の「子ページ」から各セクションをご覧になってください。
+* あえて難しめのモーダルを作ることで、Hotwireのコツを少し紹介します。
+* 複数のページに跨って紹介します。上の「子ページ」から各セクションをご覧ください。
 
 下記のようなUIになります。
 

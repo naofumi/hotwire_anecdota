@@ -1,0 +1,21 @@
+@layer components {
+    .demo-stage {
+        @apply mx-auto max-w-3xl px-4 my-8 sm:px-6;
+    }
+
+    .demo-stage__header {
+        @apply mb-6 text-center;
+    }
+
+    .demo-stage__title {
+        @apply text-3xl sm:text-4xl font-light tracking-tight text-gray-900;
+    }
+
+    .demo-stage__description {
+        @apply mt-3 text-base sm:text-lg font-light text-gray-600;
+    }
+
+    .demo-stage__canvas {
+        @apply relative flex min-h-80 items-center justify-center rounded-2xl border border-orange-100 bg-gradient-to-b from-[#FFF8F2] to-white px-6 py-16 shadow-sm;
+    }
+}
