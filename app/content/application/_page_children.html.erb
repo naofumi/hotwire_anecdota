@@ -6,13 +6,21 @@
          .filter { page_showable?(it, show_published_only:) }
          .each do |child_page| %>
     <% next unless Rails.env.local? || child_page.data.published? %>
-    <li class="group my-1 ml-16 list-decimal list-outside list-image-none italic font-thin text-3xl text-gray-400 hover:text-orange-400 hover:underline decoration-1 underline-offset-4 active:translate-y-0.5">
-      <div class="flex flex-row gap-1 items-baseline">
+    <li class="group my-2 ml-12 sm:ml-16 list-decimal list-outside list-image-none italic font-thin text-3xl text-gray-400 hover:text-orange-400 active:translate-y-0.5">
+      <div class="flex flex-col gap-1 not-italic">
         <%= link_to child_page.data.title,
                     child_page.url,
-                    class: "#{child_page.data.published ? '' : "opacity-40"} pt-2 block text-base font-light not-italic text-gray-500 group-hover:text-orange-500 flex-1" %>
+                    class: class_names(
+                      "pt-1 block text-base font-light text-gray-700 group-hover:text-orange-600 group-hover:underline decoration-1 underline-offset-4",
+                      "opacity-40": !child_page.data.published
+                    ) %>
+        <% if child_page.data.subtitle.present? %>
+          <p class="text-sm font-light text-gray-500 leading-snug max-w-md">
+            <%= child_page.data.subtitle %>
+          </p>
+        <% end %>
         <% if Rails.env.development? %>
-          <span class="text-xs flex-initial"><%= child_page.data.order %></span>
+          <span class="text-xs text-gray-400"><%= child_page.data.order %></span>
         <% end %>
       </div>
     </li>
