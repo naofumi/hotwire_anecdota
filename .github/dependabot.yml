@@ -3,10 +3,22 @@ updates:
 - package-ecosystem: bundler
   directory: "/"
   schedule:
-    interval: monthly
+    interval: weekly
   open-pull-requests-limit: 20
+  # One version-update pull request for the ecosystem, majors included.
+  # Security updates stay ungrouped so they are not held for the weekly run.
+  groups:
+    bundler:
+      applies-to: version-updates
+      patterns:
+        - "*"
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
-    interval: monthly
+    interval: weekly
   open-pull-requests-limit: 10
+  groups:
+    github-actions:
+      applies-to: version-updates
+      patterns:
+        - "*"

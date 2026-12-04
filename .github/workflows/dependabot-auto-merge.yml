@@ -7,10 +7,17 @@ on:
 
 permissions: {}
 
+# Serialize merges. A second green pull request has to wait until the first
+# merge has updated its branch, or the ruleset rejects it as out of date.
+concurrency:
+  group: dependabot-auto-merge
+  cancel-in-progress: false
+
 jobs:
   handle-ci:
     if: >-
-      github.event.workflow_run.event == 'pull_request' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       github.event.workflow_run.event == 'workflow_dispatch') &&
       github.event.workflow_run.head_repository.id == github.event.repository.id &&
       (github.event.workflow_run.conclusion == 'success' ||
        github.event.workflow_run.conclusion == 'failure' ||
@@ -32,48 +39,164 @@ jobs:
 
             if (run.path !== '.github/workflows/ci.yml' || !run.head_sha) return;
 
-            // The event may omit its associated PRs. Resolve the open PR by its head branch.
-            const matchesRun = pr =>
-              pr.state === 'open' &&
+            const isDependabot = pr =>
               pr.user?.login === 'dependabot[bot]' &&
               pr.user?.type === 'Bot' &&
               pr.base.ref === base &&
               pr.base.repo?.id === repoId &&
-              pr.head.repo?.id === repoId &&
+              pr.head.repo?.id === repoId;
+
+            const matchesRun = pr =>
+              pr.state === 'open' &&
+              isDependabot(pr) &&
               pr.head.ref === run.head_branch &&
               pr.head.sha === run.head_sha;
+
+            const errorMessage = error =>
+              `${error.response?.data?.message || ''}\n${error.message || ''}`;
+
+            // strict_required_status_checks_policy reports this when the pull
+            // request is behind master, even if CI succeeded on the old head.
+            const rulesetExpectsFreshChecks = error =>
+              error.status === 405 &&
+              /required status check/i.test(errorMessage(error)) &&
+              /expected/i.test(errorMessage(error));
+
+            // Same operation as `gh pr merge --auto --squash`. GitHub merges
+            // once the ruleset is satisfied, including after a later CI run.
+            async function enableAutoMerge(pr) {
+              try {
+                await github.graphql(
+                  `mutation($id: ID!) {
+                    enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: SQUASH}) {
+                      pullRequest { number }
+                    }
+                  }`,
+                  {id: pr.node_id}
+                );
+                core.info(`Enabled squash auto-merge for #${pr.number}.`);
+              } catch (error) {
+                if (/already/i.test(errorMessage(error))) {
+                  core.info(`Squash auto-merge is already enabled for #${pr.number}.`);
+                  return;
+                }
+                throw error;
+              }
+            }
+
+            // Merge master into the pull request branch. The update-branch API
+            // is off for this repo, and Dependabot ignores `@dependabot rebase`
+            // from github-actions[bot]. A push with GITHUB_TOKEN does not start
+            // pull_request workflows, so CI is dispatched explicitly.
+            async function updateWithBase(pr) {
+              let response;
+              try {
+                response = await github.rest.repos.merge({
+                  ...repo,
+                  base: pr.head.ref,
+                  head: base,
+                  commit_message: `Merge ${base} into ${pr.head.ref}`
+                });
+              } catch (error) {
+                if (error.status === 409) {
+                  core.warning(`#${pr.number} conflicts with ${base}, so it was left open.`);
+                  return false;
+                }
+                if (error.status === 404) {
+                  core.info(`#${pr.number} has no branch to update.`);
+                  return false;
+                }
+                throw error;
+              }
+              if (response.status === 204 || !response.data?.sha) {
+                core.info(`#${pr.number} already contains ${base}.`);
+                return false;
+              }
+              await github.rest.actions.createWorkflowDispatch({
+                ...repo,
+                workflow_id: run.workflow_id,
+                ref: pr.head.ref
+              });
+              core.info(`Merged ${base} into #${pr.number} (${response.data.sha}) and dispatched CI.`);
+              return true;
+            }
+
+            async function afterSuccessfulMerge(mergedNumber) {
+              await github.rest.actions.createWorkflowDispatch({
+                ...repo, workflow_id: run.workflow_id, ref: base
+              });
+              core.info(`Dispatched CI on ${base}.`);
+
+              const open = await github.paginate(github.rest.pulls.list, {
+                ...repo, state: 'open', base, per_page: 100
+              });
+              for (const other of open) {
+                if (other.number === mergedNumber || !isDependabot(other)) continue;
+                const updated = await updateWithBase(other);
+                if (!updated) continue;
+                try {
+                  await enableAutoMerge(other);
+                } catch (error) {
+                  core.warning(`Could not enable auto-merge for #${other.number}: ${errorMessage(error)}`);
+                }
+              }
+            }
+
+            async function findMergedDependabotPull() {
+              const {data: closed} = await github.rest.pulls.list({
+                ...repo,
+                state: 'closed',
+                base,
+                head: `${repo.owner}:${run.head_branch}`,
+                per_page: 20
+              });
+              return closed.find(pr =>
+                pr.merged_at && pr.head?.sha === run.head_sha && isDependabot(pr)
+              ) || null;
+            }
+
+            async function requiredChecksPassed() {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+                ...repo, run_id: run.id, filter: 'latest', per_page: 100
+              });
+              const requiredChecks = ['scan_ruby', 'lint', 'test'];
+              return requiredChecks.every(name => {
+                const matchingJobs = jobs.filter(job => job.name === name);
+                return matchingJobs.length === 1 && matchingJobs[0].conclusion === 'success';
+              });
+            }
+
+            // A newer run or rerun on the same head can supersede this event.
+            const {data: {workflow_runs: runs}} = await github.rest.actions.listWorkflowRuns({
+              ...repo, workflow_id: run.workflow_id, event: run.event,
+              branch: run.head_branch, head_sha: run.head_sha, per_page: 1
+            });
+            const latest = runs?.[0];
+            if (!latest || latest.id !== run.id || latest.run_attempt !== run.run_attempt ||
+                latest.status !== 'completed' || latest.conclusion !== run.conclusion) {
+              core.info('A newer CI run or attempt superseded this result.');
+              return;
+            }
 
             const {data: candidates} = await github.rest.pulls.list({
               ...repo, state: 'open', base, head: `${repo.owner}:${run.head_branch}`
             });
             const candidate = candidates.find(matchesRun);
             if (!candidate) {
+              if (run.conclusion === 'success' && await requiredChecksPassed()) {
+                const merged = await findMergedDependabotPull();
+                if (merged) {
+                  core.info(`#${merged.number} already merged for this CI result. Updating the other Dependabot pull requests.`);
+                  await afterSuccessfulMerge(merged.number);
+                  return;
+                }
+              }
               core.info('No open Dependabot PR on master matches the tested head.');
               return;
             }
 
-            if (run.conclusion === 'success') {
-              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
-                ...repo, run_id: run.id, filter: 'latest', per_page: 100
-              });
-              const requiredChecks = ['scan_ruby', 'lint', 'test'];
-              if (!requiredChecks.every(name => {
-                const matchingJobs = jobs.filter(job => job.name === name);
-                return matchingJobs.length === 1 && matchingJobs[0].conclusion === 'success';
-              })) {
-                core.info('The run did not pass all three required jobs.');
-                return;
-              }
-            }
-
-            // A newer run or rerun on the same head can supersede this event.
-            const {data: {workflow_runs: [latest]}} = await github.rest.actions.listWorkflowRuns({
-              ...repo, workflow_id: run.workflow_id, event: 'pull_request',
-              branch: run.head_branch, head_sha: run.head_sha, per_page: 1
-            });
-            if (latest?.id !== run.id || latest.run_attempt !== run.run_attempt ||
-                latest.status !== 'completed' || latest.conclusion !== run.conclusion) {
-              core.info('A newer CI run or attempt superseded this result.');
+            if (run.conclusion === 'success' && !await requiredChecksPassed()) {
+              core.info('The run did not pass all three required jobs.');
               return;
             }
 
@@ -93,21 +216,36 @@ jobs:
             }
             if (pr.draft) return;
 
-            let merge;
+            let mergeResult = null;
             try {
-              ({data: merge} = await github.rest.pulls.merge({
+              const {data} = await github.rest.pulls.merge({
                 ...pull, sha: run.head_sha, merge_method: 'squash'
-              }));
+              });
+              if (!data.merged) throw new Error(data.message || 'Merge was not completed.');
+              mergeResult = data;
             } catch (error) {
-              if (error.status !== 409) throw error;
-              core.info('The pull request head changed before the merge.');
-              return;
+              let fresh = (await github.rest.pulls.get(pull)).data;
+              // Auto-merge may be finishing this pull request as the call lands.
+              if (!fresh.merged && fresh.state === 'open' && error.status === 405 && !rulesetExpectsFreshChecks(error)) {
+                for (let attempt = 0; attempt < 5 && !fresh.merged && fresh.state === 'open'; attempt++) {
+                  await new Promise(resolve => setTimeout(resolve, 3000));
+                  fresh = (await github.rest.pulls.get(pull)).data;
+                }
+              }
+              if (fresh.merged) {
+                mergeResult = {merged: true, sha: fresh.merge_commit_sha};
+              } else if (error.status === 409) {
+                core.info('The pull request head changed before the merge.');
+                return;
+              } else if (rulesetExpectsFreshChecks(error)) {
+                core.info(`#${pr.number} is behind ${base}. Merging ${base} in so the required checks can run again.`);
+                const updated = await updateWithBase(fresh);
+                if (updated) await enableAutoMerge(fresh);
+                return;
+              } else {
+                throw error;
+              }
             }
-            if (!merge.merged) throw new Error(merge.message);
-            core.info(`Squash-merged #${pr.number} as ${merge.sha}.`);
 
-            // A merge made with GITHUB_TOKEN does not trigger push CI.
-            await github.rest.actions.createWorkflowDispatch({
-              ...repo, workflow_id: run.workflow_id, ref: base
-            });
-            core.info(`Dispatched CI on ${base}.`);
+            core.info(`Squash-merged #${pr.number} as ${mergeResult.sha}.`);
+            await afterSuccessfulMerge(pr.number);
