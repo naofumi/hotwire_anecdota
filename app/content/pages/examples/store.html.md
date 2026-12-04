@@ -31,6 +31,12 @@ descriptors:
 2. [Stimulus に持たせる](/examples/store/store-stimulus-state) — 通信なし。Values → Targets の単方向で複数箇所を更新
 3. [React に持たせる](/examples/store/store-react-state) — MPA に埋め込んだ React。実際の Store に近い形 → [Reactと一緒に使う](/examples/using_with_react)
 
+## 考えるポイント --- points-to-consider
+
+* 複数の操作が一つの選択状態を変え、価格・画像・選択可否など複数箇所へ同時に効く
+* 置き場所（サーバ / Stimulus / React）より、計算と遷移をモデルへ寄せられるかが効く
+* サーバ持ちは通信がある代わりにロジックが単純になりやすい。クライアント持ちは通信なしだが、初期データの渡し方と描画の手間が増える
+
 ## Apple Storeの模写 --- complex-state
 
 模写で起きていることは次のとおりです。

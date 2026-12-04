@@ -29,7 +29,7 @@ descriptors:
 - 更新系は[POST/Redirect/GET](/concepts/post-redirect-get)に従うため、反映までにサーバへ二往復する
 - 楽観的UIはまだ入れないので、応答までは見た目が変わらない
 
-## Turbo Drive版の特徴
+## Turbo Drive版の特徴 --- turbo-drive-traits
 
 - コードは最もシンプルです。
 - ページ全体を再描画します。

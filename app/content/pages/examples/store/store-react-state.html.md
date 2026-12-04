@@ -10,7 +10,7 @@ descriptors:
   technologies:
     - React
   demo_urls:
-    - ["Reactでステートを持つデモ", "/iphone"]
+    - ["Reactでステートを持つデモ", "/react/iphone"]
   related_pages:
     - /examples/store
     - /introduction/complex_ui
@@ -27,15 +27,6 @@ Hotwire の MPA に React を埋め込み、商品データを初期 HTML から
 * イベントハンドラ → ステート → 再レンダリング、の流れが強制される
 * サーバ版・Stimulus 版と比べると、自動再描画は楽だが JSX にロジックが寄りやすい
 * 背景の「複雑さ」の定義は [Reactの「複雑なUI/UX」？](/introduction/complex_ui)
-
-## 概略 --- introduction
-
-* ReactをHotwireのページに埋め込む必要があります。実際のApple Storeで行われている手法です。方法は[Reactと一緒に使う](/examples/using_with_react)で紹介しています
-* 各オプションごとの製品価格および製品オプションの初期値をReactにあらかじめ渡す必要があります
-* オプションが選択されるとイベントハンドラが`useState`のステートを更新します
-* ステート変更で再レンダリングが走り、変更が反映されます
-
-流れは イベントハンドラ → ステート → 再レンダリング です。
 
 ## コード --- code
 
