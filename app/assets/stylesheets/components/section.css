@@ -1,26 +1,37 @@
 @layer components {
     .section__key-image {
-        @apply min-h-48 w-full rounded-2xl flex-1 bg-cover bg-center flex flex-col justify-center items-center px-4 py-10 md:min-h-0;
+        @apply relative isolate min-h-48 w-full rounded-2xl flex-1 bg-cover bg-center flex flex-col justify-center items-center px-4 py-10 md:min-h-0;
+    }
+
+    .section__key-image::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(160deg, rgb(28 25 23 / 0.55), rgb(67 32 12 / 0.45));
+        z-index: 0;
     }
 
     .section__key-image--introduction {
-        background-image: url('content_images/pexels-jakubzerdzicki-20943579.webp');
+        background-image: url('content_images/hotwire-component-structure.webp');
+        background-position: center;
     }
 
     .section__key-image--examples {
-        background-image: url('content_images/pexels-jakubzerdzicki-16859997.webp');
-        background-position: left;
+        background-image: url('content_images/demo-accordion-stage.webp');
+        background-position: center;
     }
 
     .section__key-image--concepts {
-        background-image: url('content_images/pexels-jakubzerdzicki-20880743.webp');
+        background-image: url('content_images/interactive-flow-hotwire.webp');
+        background-position: center;
     }
 
     .section__title {
-        @apply text-4xl font-normal text-white text-shadow-md/30 text-shadow-gray-600 text-center;
+        @apply relative z-10 text-4xl font-normal text-white text-shadow-md/30 text-shadow-gray-600 text-center;
     }
 
     .section__subtitle {
-        @apply mt-8 text-xl text-white text-shadow-md/30 text-shadow-gray-600 mx-4 text-center md:mx-12;
+        @apply relative z-10 mt-8 text-xl text-white text-shadow-md/30 text-shadow-gray-600 mx-4 text-center md:mx-12;
     }
 }
