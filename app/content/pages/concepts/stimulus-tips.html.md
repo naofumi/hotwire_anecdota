@@ -7,7 +7,7 @@ order: 110
 published: true
 ---
 
-Stimulusを使うコツとして、私は下記を意識するようにしています。
+Stimulus を保守しやすく使うための実務メモです。標準機能を優先し、HTML 生成を抑え、状態の置き場所と表示反映を分けます。小さな例は [トグル](/examples/toggle)、構造の話は [Controllerの構造](/concepts/stimulus-typical-structure) へ。
 
 ## なるべくブラウザネイティブな機能を使う --- use-browser-native-features
 

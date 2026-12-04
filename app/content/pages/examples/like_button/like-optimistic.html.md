@@ -13,19 +13,30 @@ descriptors:
     - Turbo Streams
     - Stimulus
   related_pages:
+    - /examples/like_button
+    - /concepts/turbo-network-lag
     - /concepts/post-redirect-get
     - /concepts/server-perspective-frames-vs-streams
   demo_urls:
     - ["Optimistic UIによるデモ", "/todos?variant=optimistic"]
 ---
 
+サーバ応答を待たずに見た目を変え、裏で同期します。通信の形は Streams 版と同じでも、Drive と組み合わせても構いません。
+
+## 考えるポイント --- points-to-consider
+
+- 楽観的UIは「リクエストと同時に、応答前に表示を変える」こと
+- 今回はチェックボックスの native な即時反応と、Stimulus による件数更新を組み合わせる
+- HTML の `input` はもともと楽観的で、操作結果を直ちに画面へ反映する[^optimistic-elements]
+- 待ち時間の感じ方は [Turboとネットワーク遅延](/concepts/turbo-network-lag) とセットで読むとわかりやすい
+
 ## Optimistic UI版の特徴
 
 - サーバとのデータ通信方法はTurbo Streams版と同じにしています。ただしTurbo Streamsを使う必要性はなく、Turbo Drive版とも問題なく組み合わせることができます。
-- Optimistic(楽観的)UIは、Turbo Streamsのリクエストを送信するのと同時に、サーバのリクエストを待つことなく画面表示を変更するだけです。今回は下記の２つの方法でこれを行なっています。
-   - HTMLの`<input type="checkbox">`(チェックボックス)を使用します。**HTMLの`input`要素はもともとOptimistic UIであり、UI操作の結果を直ちに画面に反映させます**[^optimistic-elements]。チェックボックスのステートをCSS擬似セレクタで読み取り、表示を変えます。
-   - Stimulus controller `TodoLikesController`を使用して、「いいね」の数をJavaScriptで更新します。
-   - なお、チェックボックスを使用せずに楽観的UIをStimulus controllerで実装することも可能ですが、今回は紹介しません。
+- 楽観的UIは、リクエスト送信と同時に画面表示を変えるだけです。今回は次の二つで行います。
+   - HTMLの`<input type="checkbox">`を使う。チェック状態をCSS擬似セレクタで読み取り、表示を変える
+   - Stimulus controller `TodoLikesController`で「いいね」数を更新する
+   - チェックボックスなしで Stimulus だけでも実装できますが、今回は扱いません
 
 [^optimistic-elements]: ウェブブラウザはネットワークが極めて貧弱だった1990年代中旬に誕生しました。当時は１秒間に数キロバイトしか転送できなかったため、楽観的UI以外は考えられませんでした。`<input>`や`<select>`はこの頃からありましたので、楽観的UIです。
 

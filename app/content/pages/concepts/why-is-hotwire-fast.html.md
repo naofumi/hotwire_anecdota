@@ -8,18 +8,13 @@ order: 410
 published: true
 ---
 
-[フロントエンドエンジニアのためのHotwire入門](https://hotwire-n-next.castle104.com/)では、Hotwireの方がNext.jsやReactよりもUI/UXが優れている点を具体的に解説しています。
-
-その中ではページの表示速度についても言及しています。
-
-詳細は上記のサイトをご確認いただきたいのですが、ここでは一部をかいつまんでHotwire/Turboが速い理由を紹介します。
+Turbo が速く感じられる核は、サーバ HTML・積極キャッシュ・積極 prefetch です。詳細比較は [Hotwire入門（別サイト）](https://hotwire-n-next.castle104.com/) にあり、ここはその要約です。遅延への対処は [Turboとネットワーク遅延](/concepts/turbo-network-lag) へ。
 
 ## Turboが速い理由 --- why-is-turbo-fast
 
-* **TurboはサーバでHTMLをレンダリングします:** Next.jsやRemixのSSRは一般にSPAよりもページロードが速くなります。主な理由はJavaScriptが未ロードでもページが表示できることと、フェッチのウォーターフォールが発生しないためです。**TurboもサーバでHTMLをレンダリングしますので、SSR同様に速くなります**。
-* **Turboは積極的にキャッシュします:** Turboはstale-while-revalidate型のキャッシュを積極的に使用しています。訪問したページをキャッシュし、次回同じページに訪問したときは最初にキャッシュを表示します（プレビュー）。そして裏でサーバにリクエストを送信して最新情報を取得したのち、表示されている内容を入れ替えます。これにより**瞬間的なプレビューと最新情報の表示を両立しています**。
-* **Turboは積極的にプレフェッチします:** Next.jsもプレフェッチ機能がありますが、デフォルトでは動的コンテンツのプレフェッチはしません。それに対して**Turboはより積極的なプレフェッチを行い、動的コンテンツもプレフェッチします**。このためTurboの方が高速に感じることが多いです。  
-  想像になりますがRailsサーバは各オブジェクトがいつ更新されたかを簡単に知れるため、[サーバ側でさまざまなキャッシュ戦略が取れます](https://guides.rubyonrails.org/caching_with_rails.html#types-of-caching)。そのためプレフェッチによってサーバへのリクエストが増えてもサーバ側キャッシュで対処しやすく、積極的なプレフェッチをデフォルトにできていると考えられます。
+* **サーバで HTML をレンダリングする** — SSR と同様、JS 未ロードでも表示でき、fetch のウォーターフォールを避けやすい
+* **積極キャッシュ** — Stale-while-revalidate。先にキャッシュを見せ、裏で最新を取って差し替える
+* **積極 prefetch** — 動的ページも含め先読みする。Rails 側の[キャッシュ戦略](https://guides.rubyonrails.org/caching_with_rails.html#types-of-caching)と相性がよく、リクエスト増を受け止めやすい、という読みもある
 
 ## 気をつけないといけない点 --- points-to-consider
 

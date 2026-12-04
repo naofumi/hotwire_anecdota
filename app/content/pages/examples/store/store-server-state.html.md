@@ -13,6 +13,7 @@ descriptors:
   demo_urls:
     - ["サーバでステートを持つデモ", "/iphone"]
   related_pages:
+    - /examples/store
     - /examples/like_button
     - /concepts/turbo-or-stimulus
     - /concepts/post-redirect-get
@@ -20,12 +21,18 @@ descriptors:
 
 ---
 
+価格計算と選択状態をサーバのモデルと session に寄せます。選択のたびに通信しますが、ロジックはモデル側に残りやすいです。
+
+[デモ](/iphone "demo")
+
+## 考えるポイント --- points-to-consider
+
+* 選択のたびにサーバへ送り、再計算済み HTML を受け取る
+* 応答は Turbo Streams + Morphing で差し替え、ブラウザ状態を保つ
+* 楽観的な見た目は radio + CSS、ホバー補助は Stimulus で足せる
+* 通信はあるが、三種のなかではいちばん単純になりやすい
 
 ## 概略 --- overview
-
-ここでは価格変更の計算やステートの保持をすべてサーバに持たせる例を紹介します。
-
-[デモはこちら](/iphone "demo-iphone-server-state")に用意しています。
 
 * オプションが選択されるたびにサーバにリクエストを送信します。
 * サーバは再計算された価格等をすべて反映したHTMLを返してきます(Turbo Streams)。

@@ -7,20 +7,20 @@ order: 50
 published: true
 ---
 
+Hotwire は「JavaScript を書かない技術」ではありません。送る量は抑えつつ、必要な動きには Stimulus を積極的に使う、という立場です。
+
 ## HotwireでJavaScriptを使わないのは誤解 --- the-myth-of-not-using-javascript
 
-**Hotwireを使えばJavaScriptを書かなくても良いというのは大きな誤解です**。Hotwireの入門書の多くはStimulusのことを字数を多く割いておらず、JavaScriptなしでUIを作れることを全面に出しています。しかし**JavaScript無しで書くのはHotwireの本来の使い方ではありません**。
+入門書は Stimulus に紙幅を割かず、「JS なしでも UI が作れる」面を前面に出すことがあります。それは入口としてはわかりやすい一方、本番の使い方の全部ではありません。
 
-Hotwireの意図は"without using much JavaScript"(あまり多くのJavaScriptを使わない)ことです。Reactのように何メガバイトものカスタムJavaScriptをブラウザに送ることには否定的ですが、一方で**多少のカスタムJavaScriptを書くのは間違いなくHotwire流です**。
+意図は *without using much JavaScript*（あまり多くの JavaScript を使わない）です。メガバイト級のカスタム JS を送ることには否定的でも、必要なカスタム JS を書くのは Hotwire 流です。
 
-実際、Hotwireを発明した37signals社のGmail様の[メールアプリ(Hey.com)](https://www.hey.com)では、百数十個のStimulus Controllerが使用されているようです。**大切なことは不必要なJavaScriptを書かないことであり、多少のJavaScriptは（当然）書くべきです**。
+37signals の [Hey](https://www.hey.com) では百数十個の Stimulus Controller が使われている、という話もあります。不必要な JS を書かないことと、必要な UI のために書くことは両立します。
 
 ![Hey Controllers](content_images/hey-controllers.webp "mx-auto w-[500px]")
 
 ## 大切なことは良いUI/UXを作ること --- the-important-thing-is-ui
 
-Hotwireは[37signalsをはじめ](/introduction/key_difference_between_hotwire_and_react#differences-in-ui)、[Cookpad](https://techlife.cookpad.com/entry/2024/11/13/130000)の一般ユーザ向けのBtoCビジネスで使用されています。**UI/UXで決して妥協ができないところも使われているのがHotwireです**。
+Hotwire は [37signals のプロダクト](/introduction/key_difference_between_hotwire_and_react#differences-in-ui)や [Cookpad](https://techlife.cookpad.com/entry/2024/11/13/130000) のような、UI を妥協しにくい場でも使われています。
 
-UI/UXを犠牲にしてでもJavaScriptの量を減らすのはHotwireのやり方ではありません。**優先するのはあくまでも良いUI/UXを実現することです**。積極的にJavaScriptを使う必要はありますので、Stimulusの使い方に慣れることを強くお勧めします。
-
-なおHotwireで使用するJavaScriptは、Reactに比べれば非常に簡単です。非同期処理を書くのは非常に稀ですし、高階関数もあまり書きません。これについては別途[HotwireのJavaScriptは簡単](/introduction/hotwire_javascript_is_simple)で紹介しています。
+優先順位は「JS の量を減らすこと」より「良い UI/UX」です。Stimulus の型に慣れることが近道になります。書く JS 自体は React より単純で、非同期や高階関数はあまり出ません → [HotwireのJavaScriptは簡単](/introduction/hotwire_javascript_is_simple)。

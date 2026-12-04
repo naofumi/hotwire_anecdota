@@ -7,33 +7,27 @@ order: 120
 published: true
 ---
 
-ここに記載している内容は2018年に書かれた[The Origin of Stimulus (Stimulusの始まり)](https://stimulus.hotwired.dev/handbook/origin)を参照し、私の経験で少し補足したものです。
+Stimulus の核は Controller・Action・Target の三点です。サーバが描いた HTML に振る舞いを足し、通常は HTML を生成しません。出典の骨格は [The Origin of Stimulus](https://stimulus.hotwired.dev/handbook/origin) にあり、ここはその整理です。
 
-## Stimulusの３つのコア・コンセプト --- 3-core-concepts
+デモで触るなら [トグル（Stimulus）](/components/toggle_stimulus "demo") や [アコーディオン](/examples/accordion) が小さい入口です。
 
-* **Controller:** Actionから指令を受け、処理をし、結果をTargetに出力するもの。全体をまとめます
-* **Action:** ブラウザのイベントを受け取り、適切なControllerの適切なメソッドを呼び出すもの
-* **Target:** Controllerから参照されるもの。通常はControllerで処理された結果がtargetに反映・出力されますが、Controllerがtargetの状態を読み出すこともあります
+## 三点 --- 3-core-concepts
+
+* **Controller** — Action を受け、処理し、結果を Target へ出す。全体のまとめ役
+* **Action** — ブラウザのイベントを受け、Controller のメソッドを呼ぶ
+* **Target** — Controller から参照する DOM。結果の出力先であり、状態の読み取り元にもなる
+
+流れのイメージは「イベント → Action → Controller → Target」です。複雑なときは Values を挟む単方向にすると追いやすい → [Stimulus Controllerの構造](/concepts/stimulus-typical-structure)
 
 ## （通常は）HTMLを生成しない --- do-not-generate-javascript
 
-* Stimulusは通常はHTMLを生成しません
-* Stimulusはサーバが生成した既存のHTMLに繋がれ、そのHTMLを変更します
-    * CSSクラスの追加・削除（HTML要素の表示・非表示やアニメーション等を制御します）
-    * HTML要素の並べ替え
-    * HTML要素のコンテンツ（テキスト等）の変更
-* もちろん新しいDOM要素を作ったりすることもできますが、このようなケースは少数です
-* 補足: [HTML生成が許容される場合](/concepts/why-avoid-rendering-html-in-stimulus#when-html-is-allowed)
+* Stimulus はサーバ生成の既存 HTML に繋がり、クラス・並び・テキストなどを変える
+* 新しい DOM を作ることもできるが少数派。許容されるケースは [HTML生成を避ける理由](/concepts/why-avoid-rendering-html-in-stimulus#when-html-is-allowed)
 
 ## ステートの管理 --- managing-state
 
-* ステートはHTML要素に持たせます
+ステートは HTML 要素に持たせることが多いですが、必須ではありません。[Values](https://stimulus.hotwired.dev/reference/values) もあるので、「どこに持ってもよい。ケースで選ぶ」が実務的です。選び方の指針は [Stimulusのコツ](/concepts/stimulus-tips) と [CSS classを変更するべきか](/concepts/should_stimulus_controllers_change_classes) へ。
 
-<span class="italic">
-**補足:** Stimulus Controllerには[Values](https://stimulus.hotwired.dev/reference/values)が用意されており、ステート管理ができます。したがって「StimulusはステートをHTML要素に持たせないといけない」ということではなく、**「ステートはどこに持っても良い」**と考えた方が良いでしょう。
-</span>
+## 他ライブラリと一緒に使う --- use-with-other-libraries
 
-## Reactを含めた他のライブラリと一緒に使う --- use-with-other-libraries
-
-* Stimulusは他のライブラリと一緒に使えます（RailsにはTrixというリッチテキストエディタが含まれていますが、それはStimulusで書かれているわけではありません）
-* なお本サイトでは[Stimulusを他のJavaScriptと組みわせて使用した例](/other_libraries)を紹介しています
+Stimulus は他の JS と共存できます（例: Rails の Trix は Stimulus 製ではない）。Chart.js 埋め込みは [Chart.js例](/examples/chartjs)、React 埋め込みは [Reactと一緒に使う](/examples/using_with_react) を参照してください。
