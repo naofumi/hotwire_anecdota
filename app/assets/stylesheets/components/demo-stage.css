@@ -22,4 +22,13 @@
     .demo-stage__canvas > * {
         @apply w-full max-w-xl;
     }
+
+    /* Inline demo recordings on article pages */
+    .demo-media {
+        @apply my-8 mx-auto max-w-3xl overflow-hidden rounded-2xl border border-orange-100 bg-gradient-to-b from-[#FFF8F2] to-white p-3 sm:p-4 shadow-sm;
+    }
+
+    .demo-media__video {
+        @apply mx-auto block w-full max-w-full rounded-xl bg-white;
+    }
 }

@@ -27,9 +27,9 @@ descriptors:
 
 ---
 
-同じサイドパネルを複数の技術で実装し、更新方法を誰が決めるかを比較します。
+同じサイドパネルをTurbo、React、jQuery、Rails UJSで実装し、レスポンス形式と「誰が更新箇所を決めるか」を比べます。
 
-![Side Panel](content_images/side-panel.mov "mx-auto")
+![Side Panel](content_images/side-panel.mov "mx-auto max-w-full")
 
 ## 考えるポイント --- points-to-consider
 

@@ -50,14 +50,14 @@ Stimulus、Checkbox、Reactの三つの方法を比較します。デモはこ�
 <%= render 'template',
            title: "Toggle Stimulus",
            description: "Toggle implemented with Stimulus" do %>
-  <!-- Enabled: "bg-indigo-600", Not Enabled: "bg-gray-200" -->
+  <!-- Enabled: "bg-orange-600", Not Enabled: "bg-gray-200" -->
   <div class="text-center">
     <button type="button"
-            class="group bg-gray-200 aria-checked:bg-indigo-600
+            class="group bg-gray-200 aria-checked:bg-orange-600
             relative inline-flex h-6 w-11 flex-shrink-0
             cursor-pointer rounded-full border-2 border-transparent
             transition-colors duration-200 ease-in-out
-            focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2"
+            focus:outline-none focus:ring-2 focus:ring-orange-600 focus:ring-offset-2"
             role="switch"
             aria-checked="false"
             data-controller="switch"
@@ -92,7 +92,7 @@ export default class extends Controller {
 * トグルは`<button>`タグで実装しています。`data-controller="switch"`で`SwitchController(Stimulus)`を接続します
 * HTML属性の`data-action="click->switch#toggle keydown.space:stop:prevent->switch#toggle"`により、このトグルはマウスのクリックおよびスペースキーに応答するようになります。スペースキーでも使えることはアクセシビリティの要件です
 * HTML属性の`data-action`により、`SwitchController(Stimulus)`の`toggle()`が呼び出されます。ここでは`aria-checked`属性を"true"/"false"の間で切り替えています
-* `<button>`タグのCSS classの`aria-checked:bg-indigo-600`により、`aria-checked="true"`の時だけボタンの背景が青く表示されるようになります
+* `<button>`タグのCSS classの`aria-checked:bg-orange-600`により、`aria-checked="true"`の時だけボタンの背景がオレンジ色で表示されるようになります
 * `<span aria-hidden="true" ...>`の要素はトグルの真ん中の丸いところですが。CSSクラスに`group-aria-checked:translate-x-5`と書くことで、CSSだけで左右に移動させます。
 
 ## Checkbox版のコード(JavaScriptを使わない) --- without-javascript
@@ -107,13 +107,13 @@ export default class extends Controller {
 <%= render 'template',
            title: "Toggle Checkbox",
            description: "Toggle implemented with a Checkbox" do %>
-  <!-- Enabled: "bg-indigo-600", Not Enabled: "bg-gray-200" -->
+  <!-- Enabled: "bg-orange-600", Not Enabled: "bg-gray-200" -->
 
   <div class="text-center">
   <label class="bg-gray-200 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer select-none rounded-full border-2 border-transparent
                 transition-colors duration-200 ease-in-out outline-none
-                has-[:focus]:ring-2 active:ring-2 ring-indigo-600 ring-offset-2
-          has-[:checked]:bg-indigo-600"
+                has-[:focus]:ring-2 active:ring-2 ring-orange-600 ring-offset-2
+          has-[:checked]:bg-orange-600"
          role="switch"
   >
     <input type="checkbox" class="peer opacity-0 w-0 border-none"/>
@@ -160,8 +160,8 @@ export function TogglePlain() {
   return (
     <button type="button"
             className={`group bg-gray-200 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out
-                   focus:outline-none focus:ring-2 focus:ring-indigo-600 focus:ring-offset-2
-             ${enabled ? 'bg-indigo-600' : ''}`}
+                   focus:outline-none focus:ring-2 focus:ring-orange-600 focus:ring-offset-2
+             ${enabled ? 'bg-orange-600' : ''}`}
             role="switch"
             tabIndex={0}
             aria-checked={enabled

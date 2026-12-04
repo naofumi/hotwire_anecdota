@@ -27,16 +27,11 @@ descriptors:
     - /concepts/server-perspective-frames-vs-streams
 ---
 
-モーダルの表示、フォーム送信、成功／失敗時の後処理までを、Hotwireで組み立てます。
+表示、フォーム送信、成功／失敗の後処理までを、TurboとStimulusで組み立てます。ネイティブの`dialog`は使わず、Hotwire側の設計を追う実装です。
 
-* [HTMLネイティブの`dialog`](https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog)は使わず、TurboとStimulusで組み立てます。ここではHotwire側の設計を追うことを優先しています。
-* JavaScriptをほとんど使わないような**簡易的モーダル**の実装ではありません。JavaScriptを使い、アクセシビリティにも配慮したモーダルを作ります。
-* あえて難しめのモーダルを作ることで、Hotwireのコツを少し紹介します。
-* 複数のページに跨って紹介します。上の「子ページ」から各セクションをご覧ください。
+簡易モーダルではなく、待ちUIやフォーカス、成功時の背景更新まで含めた実用寄りです。子ページに分けて追います。
 
-下記のようなUIになります。
-
-![modal-full.mov](content_images/modal-full.mov "mx-auto")
+![modal-full.mov](content_images/modal-full.mov "mx-auto max-w-full")
 
 
 ## 考えるポイント --- considerations

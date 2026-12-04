@@ -24,9 +24,7 @@ descriptors:
     - /concepts/stimulus-tips.html.md
 ---
 
-フォーム送信後などに、成功や失敗を伝える一時通知を差し込みます。
-
-「更新」ボタンを押すと、トーストが表示されます。
+フォーム送信のあと、成功や失敗を短い通知で伝えます。HTMLの有無を基本状態にし、消える瞬間だけアニメーション用のValuesを足します。
 
 ![toast.mov](content_images/toast.mov "mx-auto max-w-[500px]")
 
@@ -76,7 +74,7 @@ descriptors:
             </div>
             <div class="ml-4 flex flex-shrink-0">
               <button type="button"
-                      class="inline-flex rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                      class="inline-flex rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                       data-action="click->global-notification#close"
               >
                 <span class="sr-only">Close</span>

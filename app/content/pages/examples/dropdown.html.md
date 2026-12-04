@@ -55,7 +55,7 @@ descriptors:
     <div class="relative ml-3 w-8"
          data-controller="dropdown"
          data-action="mouseleave->dropdown#hide">
-      <button type="button" class="peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+      <button type="button" class="peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
               id="user-menu-button"
               aria-expanded="false"
               data-dropdown-target="switch"
@@ -151,7 +151,7 @@ export default class DropdownController extends Controller {
     <div class="relative ml-3 w-8"
          data-controller="dropdown-native"
          data-action="mouseleave->dropdown-native#hide">
-      <button type="button" class="[anchor-name:--user-menu] peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+      <button type="button" class="[anchor-name:--user-menu] peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
               id="user-menu-button"
               data-action="mouseenter->dropdown-native#show"
               data-dropdown-native-target="button"

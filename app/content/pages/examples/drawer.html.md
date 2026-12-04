@@ -27,11 +27,11 @@ descriptors:
     - /concepts/jquery-issues
 ---
 
-引き出し(drawer)はよく使われるUIです。ページ遷移をせずに詳細を表示するのに使います。モーダルと同様、裏の画面のステートを維持したい場合に使用します。
+ページを離れずに詳細を開き、離れたトリガーボタンと開閉状態を同期します。モーダルと同様、背後の画面状態を保ったまま使うUIです。
 
-今回の特徴として、引き出しのステートだけでなく、離れたところにある開閉トリガーボタンとのステートの共有方法を考えます。Reactの場合は[コンポーネント間で state を共有する](https://ja.react.dev/learn/sharing-state-between-components)問題として紹介されているものです。
+Reactでいう[コンポーネント間で state を共有する](https://ja.react.dev/learn/sharing-state-between-components)問題を、Stimulus ValuesとZustandの二通りで比べます。
 
-![drawer.mov](content_images/drawer.mov "mx-auto mt-8")
+![drawer.mov](content_images/drawer.mov "mx-auto max-w-full")
 
 ## 考えるポイント --- points-to-consider
 
@@ -113,18 +113,18 @@ descriptors:
   <%= link_to "部屋・プラン", "",
               data: { slide_drawer_target: "tab" },
               aria: { selected: true },
-      class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
+      class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
   <%= link_to "宿の紹介", hotel_features_path(@hotel),
               data: { action: "click->slide-drawer#show",
                       slide_drawer_target: "tab",
                       aria: { selected: false },
                       turbo_frame: :slide_drawer },
-              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
+              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
   <!-- ... -->
   <%= link_to "---", "",
               data: { slide_drawer_target: "tab" },
               aria: { selected: false },
-              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
+              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
 </div>
 
 <main class="mt-8 container mx-auto">
@@ -148,7 +148,7 @@ descriptors:
     </header>
     <div class="px-4">
       <nav class="mt-8 h-16 bg-gray-100 flex justify-between items-center">
-        <%= link_to "トピックス", hotel_features_path(@hotel), class: "text-center py-5 flex-1 h-full block px-4 border-blue-500 border-b-4" %>
+        <%= link_to "トピックス", hotel_features_path(@hotel), class: "text-center py-5 flex-1 h-full block px-4 border-orange-500 border-b-4" %>
         <%= link_to "お部屋", room_hotel_features_path(@hotel), class: "text-center py-5 flex-1 h-full block px-4" %>
         <!-- ... -->
       </nav>
@@ -286,19 +286,19 @@ export default class extends Controller {
     <%= link_to "部屋・プラン", "",
                 data: { slide_drawer_target: "tab" },
                 aria: { selected: true },
-        class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
+        class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
     <%= link_to "宿の紹介", hotel_features_path(@hotel),
                 data: { controller: "slide-drawer-trigger",
                         action: "click->slide-drawer-trigger#show",
                         slide_drawer_target: "tab",
                         aria: { selected: false },
                         turbo_frame: :slide_drawer },
-                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
+                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
     <!-- ... -->
     <%= link_to "---", "",
                 data: { slide_drawer_target: "tab" },
                 aria: { selected: false },
-                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
+                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
 </div>
 
 <main class="mt-8 container mx-auto">
