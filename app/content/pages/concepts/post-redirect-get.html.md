@@ -31,10 +31,11 @@ published: true
 * POST/Redirect/GETは**サーバ通信が２往復必要になるため、反応が遅くなります**
 * HotwireでPOST`<form>`送信後の通信２往復を避ける必要があり、かつURLの変更をさせない場合はTurbo Streamを使います
 
-## 私のオススメ --- my-recommendation
+## 進め方 --- my-recommendation
 
-* 開発の初期ではTurbo DriveやTurbo Framesを使い、高速にCRUD画面を作っていきます。この際はPOST/Redirect/GETのパターンを使うことになります
-* 開発が落ち着いて、UI/UXの改善の取り掛かる余裕が生まれたらTurbo Streamsなどを使って、パフォーマンスの最適化をします
-   * その中でPOST/Redirect/GETパターンの見直します
-   * その他、パフォーマンス要件に応じて待ちUIや楽観的UIも検討します
+* 初期は Drive / Frames で CRUD を通し、PRG に従う（[MPAから作る](/concepts/how-to-start)）
+* 体感が気になる箇所だけ Streams などで二往復を外す（[いいね Drive → Streams](/examples/like_button)）
+* 必要なら待ち UI や楽観的 UI も足す（[ネットワーク遅延](/concepts/turbo-network-lag)）
+
+PRG は定石として先に置き、最適化は後からでよい、というのが実務での順序です。
 

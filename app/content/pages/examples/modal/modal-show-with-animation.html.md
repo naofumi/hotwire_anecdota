@@ -22,11 +22,11 @@ descriptors:
     - /concepts/server-perspective-frames-vs-streams
 ---
 
-親ページの[モーダル](/examples/modal)の「モーダルの表示・非表示制御」の箇所について解説します。
+シリーズ最初のページです。中身は Turbo Frames で取り、開閉・待ち表示・キーボードは Stimulus と CSS で補います。親の地図は[モーダル](/examples/modal)にあります。
 
 ## 考えるポイント --- points-to-consider
 
-モーダルの表示・非表示制御では以下の点を考慮する必要があります。
+表示・非表示で押さえる点は次のとおりです。
 
 ![modal-dialog-show.png](content_images/modal-dialog-show.png "max-w-full")
 

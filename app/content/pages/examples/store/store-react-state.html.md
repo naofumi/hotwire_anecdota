@@ -12,22 +12,30 @@ descriptors:
   demo_urls:
     - ["Reactでステートを持つデモ", "/iphone"]
   related_pages:
+    - /examples/store
     - /introduction/complex_ui
     - /examples/using_with_react
 ---
 
+Hotwire の MPA に React を埋め込み、商品データを初期 HTML から props へ渡して `useState` で更新します。
+
+[デモ](/react/iphone "demo")
+
+## 考えるポイント --- points-to-consider
+
+* 埋め込み方と初期データの渡し方は [Reactと一緒に使う](/examples/using_with_react)
+* イベントハンドラ → ステート → 再レンダリング、の流れが強制される
+* サーバ版・Stimulus 版と比べると、自動再描画は楽だが JSX にロジックが寄りやすい
+* 背景の「複雑さ」の定義は [Reactの「複雑なUI/UX」？](/introduction/complex_ui)
+
 ## 概略 --- introduction
 
-ここではReactを使います。ステートをReactに持たせます。
+* ReactをHotwireのページに埋め込む必要があります。実際のApple Storeで行われている手法です。方法は[Reactと一緒に使う](/examples/using_with_react)で紹介しています
+* 各オプションごとの製品価格および製品オプションの初期値をReactにあらかじめ渡す必要があります
+* オプションが選択されるとイベントハンドラが`useState`のステートを更新します
+* ステート変更で再レンダリングが走り、変更が反映されます
 
-[デモはこちら](/react/iphone "demo-iphone-react")に用意しています。
-
-* ReactをHotwireのページに埋め込む必要があります。実際のApple Storeで行われている手法です。方法は[「Reactと一緒に使う」](/other_libraries/using_with_react)で紹介しています
-* 各オプションごとの製品価格および製品オプションの初期値をReactにあらかじめ渡す必要があります。これも[「Reactと一緒に使う」](/other_libraries/using_with_react)で紹介しています
-* オプションが選択されるとReactでイベントハンドラが呼び出され、イベントハンドラの中で`useState`で作成されたステートを更新します
-* Reactはステートが変更されると再レンダリングが自動的に行われます。ページ全体が再レンダリングされて、変更が反映されます
-
-Reactはステートを中心とした情報の流れを強制しています。**イベントハンドラ ==> ステート ==> 再レンダリング**と情報が流れます。
+流れは イベントハンドラ → ステート → 再レンダリング です。
 
 ## コード --- code
 

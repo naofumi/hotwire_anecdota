@@ -8,6 +8,8 @@ order: 25
 published: true
 ---
 
+独自の `onClick` や `fetch` を増やすより、標準の `<a>` / `<form>` に仕事を任せる方が、prefetch・待ちUI・確認ダイアログなどを安いコストで得られます。実例の入口は [リアルタイム検索](/examples/search)（`requestSubmit`）や [トースト](/examples/toast)（form 送信後の通知）です。
+
 ## `<a>`タグや`<form>`タグのメリット --- merits-of-using-a-links-and-forms
 
 Hotwireではなるべく通常の`<a>`や`<form>`でナビゲーションをします。
@@ -22,7 +24,7 @@ Hotwireではなるべく通常の`<a>`や`<form>`でナビゲーションをし
     * `<form>`に`data-turbo-confirm`属性をつけると、form送信時に最終確認用のモーダルダイアログを表示できます。これはデフォルトではブラウザネイティブの`window.confirm()`が使用されますが、[カスタマイズ](https://turbo.hotwired.dev/reference/drive#turbo.setconfirmmethod)して任意のダイアログを表示できます
     * `<a>`やGETの`<form>`に`data-turbo-stream`属性をつけると、リクエストヘッダーに`Accept: text/vnd.turbo-stream.html ...`がつき、サーバに対してturbo streamを要求されます。Turbo Streamの機能そのものには関係ありませんが、サーバ側コードが書きやすくなります。
   
-上記のように、Hotwireでは`<a>`タグや`<form>`タグを使えば数多くの便利機能がついてきます。`onClick`を使ってカスタムのイベントハンドラを書くのではなく、**なるべくブラウザの標準機能で引っ張り、少しでもライブラリに多くの仕事をさせるのがHotwireを便利に使いこなすコツの一つ**だと思います。
+`<a>` / `<form>` を使えば便利機能がついてきます。カスタムの `onClick` より、標準と Turbo に仕事を寄せる方が追いやすいです。
 
 ## 基本的な指針 --- basic-design-guideline
 

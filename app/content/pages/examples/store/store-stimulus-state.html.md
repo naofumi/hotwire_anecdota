@@ -12,23 +12,31 @@ descriptors:
   demo_urls:
     - ["ステートをStimulusに持つデモ", "/components/iphone"]
   related_pages:
+    - /examples/store
     - /concepts/stimulus-tips
     - /concepts/stimulus-typical-structure
     - /concepts/why-avoid-rendering-html-in-stimulus
 ---
 
+選択状態を Stimulus Values に集中させ、通信なしで価格・画像・選択可否を更新します。計算は IPhone モデルへ寄せます。
+
+[デモ](/components/iphone "demo")
+
+## 考えるポイント --- points-to-consider
+
+* 初期の価格表と選択は Values（`data-*`）でサーバから渡す
+* Action は Values を更新するだけにし、変更コールバックから `#render` で Target を更新する
+* 流れは **Action → Values → Targets**（[Stimulus Controllerの構造](/concepts/stimulus-typical-structure)）
+* HTML 生成を Controller に寄せすぎない → [HTML生成を避ける理由](/concepts/why-avoid-rendering-html-in-stimulus)
+
 ## 概略 --- introduction
-
-ここではステートをすべてStimulusに持たせて価格表示の変更などをさせるものを紹介します。
-
-[デモはこちら](/components/iphone)に用意しています。
 
 * 各オプションごとの製品価格および製品オプションの初期値をStimulus Controllerにあらかじめ渡す必要があります。Stimulusの[Values](https://stimulus.hotwired.dev/reference/values)を使うと、HTMLの`data-*`属性でサーバから値を渡すことができます
 * オプションが選択されるとStimulus Controllerのactionが呼び出され、actionの中でStimulusのValueステートを更新します
 * Valueが更新されると自動的にコールバックが呼び出されますので、その中で`#render`を実行します
 * `#render`はtargetとして指定されているHTML要素を更新します
 
-**Action ==> Values ==> Targets**と情報が流れます。Reactと似た感じで、Values(ステート)を中心にActionを受け取り、Targetを更新するフローになります。[Stimulus Controllerの構造](/concepts/stimulus-typical-structure)で紹介しているものです。
+Action → Values → Targets と情報が流れます。React に近い単方向で、Values を中心に Target を更新します。
 
 ## コード --- code
 

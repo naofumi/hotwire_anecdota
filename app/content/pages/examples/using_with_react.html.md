@@ -12,28 +12,36 @@ descriptors:
   demo_urls:
     - ["React埋め込みデモ", "/react/iphone"]
   related_pages:
-    - /examples/store/store-react-state.html.md
+    - /examples/store
+    - /examples/store/store-react-state
+    - /introduction/complex_ui
 ---
+
+React を独立 SPA にせず、ERB / Hotwire が描く MPA の一部へ埋め込みます。初期 HTML に JSON を載せて props へ渡せば、追加の API や fetch 待ちを減らせます。実装例は [Store の React 版](/examples/store/store-react-state) です。
+
+## 考えるポイント --- points-to-consider
+
+* SPA にすると初回表示・SEO・JSON API・fetch エラー処理のコストが増えやすい
+* MPA 埋め込みなら、データは最初の HTML に載せられる（Apple Store も MPA 中心で一部に React）
+* 必要な対話性だけ React に任せ、残りはサーバ描画のままにできる
 
 ## ReactをMPAに埋め込むメリット --- merits-embed-react-in-an-mpa
 
-ReactではしばしばSPAアーキテクチャが採用されます。しかしSPAは多くの問題を抱えています。むしろサーバでレンダリングされたHTML (例えばERB/Hotwire)にReact埋め込む方が優れているケースも多いです。
+React ではしばしば SPA が選ばれますが、サーバ描画 HTML（ERB / Hotwire）へ埋め込む方が向くケースもあります。
 
-**SPAのデメリット**
+SPA で増えやすいもの:
 
-- 最初のページ読み込みが遅くなります。
-- SEO等が弱くなります。
-- 動的データ読み込み用のJSON APIエンドポイントを作成する必要があります。
-- JSON APIからデータを非同期にfetchし、エラーハンドリングするためのステートやコードを用意する必要があります。
+- 最初のページ読み込みの遅さ
+- SEO の弱さ
+- 動的データ用の JSON API
+- fetch とエラー処理のためのステート／コード
 
-**MPA埋め込みのメリット**
+MPA 埋め込みの利点:
 
-- 最初のページ読み込みが早くなります。
-- SEO等に強くなります(Apple StoreはJSオフ環境用の簡略ページを用意)。
-- 動的データはHTMLに埋め込まれているのでAPIエンドポイントを別途用意する必要がありません。
-- 非同期にデータをfetchする必要がないので、エラーハンドリングもステートも不必要です。
-
-例えば**Apple StoreはMPAを中心に作成されており、一部ページでReactを埋め込んでいます**。
+- 初回表示が速くなりやすい
+- SEO に強い（Apple Store は JS オフ用の簡略ページも用意）
+- データが HTML に載るので追加 API が不要なことが多い
+- 非同期 fetch 前提のエラー処理を減らせる
 
 ![apple-store.webp](content_images/apple-store.webp)
 

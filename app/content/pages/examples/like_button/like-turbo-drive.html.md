@@ -13,19 +13,30 @@ descriptors:
     - Turbo Drive
     - Turbo Morphing
   related_pages:
+    - /examples/like_button
+    - /concepts/how-to-start
     - /concepts/post-redirect-get
   demo_urls:
     - ["Turbo Driveによるデモ", "/todos?variant=drive"]
 ---
 
+最も単純な形です。押すたびにページ全体を再描画し、機能として「いいね」が成立するところから始めます。
+
+## 考えるポイント --- points-to-consider
+
+- コード量は三種のなかでいちばん少ない
+- 通常の再描画ではスクロール位置などがリセットされる。Morphing を使うと変更箇所だけ直し、ブラウザ状態を保てる
+- 更新系は[POST/Redirect/GET](/concepts/post-redirect-get)に従うため、反映までにサーバへ二往復する
+- 楽観的UIはまだ入れないので、応答までは見た目が変わらない
+
 ## Turbo Drive版の特徴
 
 - コードは最もシンプルです。
 - ページ全体を再描画します。
-   - 通常は再描画によりページのUIステートがリフレッシュされます。目立つところでは**スクロール位置がリセットされます**。
-   - ただしMorphingを使うと、Reactの差分アルゴリズムと類似の処理が行われ、変更箇所だけを修正できます。そのため**Morphingを使うとスクロール位置をはじめとした各種のUIステートを維持できます**。
+   - 通常は再描画によりページのUIステートがリフレッシュされます。目立つところではスクロール位置がリセットされます。
+   - Morphingを使うと変更箇所だけを直し、スクロール位置をはじめとしたUIステートを維持できます。
 - 更新系は[POST/Redirect/GETパターン](/concepts/post-redirect-get)に従うため、更新されたデータを受けとるまでにサーバに２回リクエストを飛ばします。
-- Optimistic(楽観的)UIを使用していないことに加え、POST/Redirect/GETをしないといけないので、「いいね」ボタンを押してから実際に画面に反映されるまでに時間がかかります。
+- 楽観的UIを使っていないことと POST/Redirect/GET のため、押してから画面に反映されるまでに時間がかかります。
 
 ## コード --- code
 

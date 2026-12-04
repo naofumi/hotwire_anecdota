@@ -18,7 +18,7 @@ descriptors:
     - /concepts/server-perspective-frames-vs-streams
 ---
 
-バリデーション失敗時はモーダルを閉じず、エラー付きのフォームだけを差し替えます。
+シリーズ三枚目です。サーバサイドバリデーションが失敗したら、モーダルは開いたまま、エラー付きフォームだけを差し替えます。成功時の流れは[前のページ](/examples/modal/modal-form-success-and-hide)です。
 
 ![modal.mov](content_images/modal-failure.mov "max-w-[500px] mx-auto")
 <div class="text-sm font-bold max-w-[500px] mx-auto">

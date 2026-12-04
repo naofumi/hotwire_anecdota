@@ -12,18 +12,28 @@ descriptors:
   technologies:
     - Turbo Streams
   related_pages:
+    - /examples/like_button
     - /concepts/post-redirect-get
     - /concepts/server-perspective-frames-vs-streams
   demo_urls:
-    - ["Turbo Streamsによるデモ", "/todos?variant=stream"]
+    - ["Turbo Streamsによるデモ", "/todos?variant=streams"]
 ---
+
+Drive の次の一歩です。一覧全体ではなく、「いいね」ボタン周りだけをサーバから返した HTML で差し替えます。
+
+## 考えるポイント --- points-to-consider
+
+- 変えたい場所だけ再描画するので、スクロールなど周囲のUI状態は残る
+- POST から直接 Turbo Streams を返せるため、Redirect の二往復が不要
+- まだ楽観的ではないので、サーバ応答までは見た目は変わらない
+- Drive か Streams かの選択はサーバ側で決まる → [サーバから見たFramesとStreams](/concepts/server-perspective-frames-vs-streams)
 
 ## Turbo Stream版の特徴
 
 - 同期的に変更させたい場所だけを再描画します。
     - 再描画箇所以外のUIステート(スクロール位置など)は維持されます。
-- 更新系でもPOST/Redirect/GETパターンに従う必要がなく、POSTからダイレクトにTurbo Streamsのレスポンスを返します。サーバに１回りクエストを飛ばすだけで十分です。
-- Optimistic(楽観的)UIを使用していないので、「いいね」ボタンを押してから実際に画面に反映されるまでに時間がかかります。
+- 更新系でもPOST/Redirect/GETパターンに従う必要がなく、POSTからダイレクトにTurbo Streamsのレスポンスを返します。サーバに１回リクエストを飛ばすだけで十分です。
+- 楽観的UIを使用していないので、「いいね」ボタンを押してから実際に画面に反映されるまでに時間がかかります。
 
 ### Todoの各行 --- todo-rows
 

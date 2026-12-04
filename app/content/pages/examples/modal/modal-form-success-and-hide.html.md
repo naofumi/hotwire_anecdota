@@ -25,9 +25,9 @@ descriptors:
 
 ---
 
-フォーム送信が成功したら、背景とトーストを更新し、モーダルを閉じます。
+シリーズ二枚目です。送信が成功したら、背景とトーストを更新し、モーダルを閉じます。表示制御は[前のページ](/examples/modal/modal-show-with-animation)、失敗時は[次のページ](/examples/modal/modal-form-failure)です。
 
-![modal.mov](content_images/modal-update.mov)
+![modal.mov](content_images/modal-update.mov "mx-auto max-w-full")
 <div class="text-sm font-bold">
 サーバレスポンスに1秒の遅延を入れています
 </div>
