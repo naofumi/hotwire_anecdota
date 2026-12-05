@@ -20,6 +20,8 @@ gem "cssbundling-rails"
 gem "jbuilder"
 # Use Redis adapter to run Action Cable in production
 gem "redis", ">= 5.4.1"
+# Action Cable depends on websocket-driver. 0.9.0 fixes GHSA-pf93-24xc-xgxc.
+gem "websocket-driver", ">= 0.9.0"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
