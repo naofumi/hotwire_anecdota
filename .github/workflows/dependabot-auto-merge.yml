@@ -7,17 +7,18 @@ on:
 
 permissions: {}
 
-# Serialize merges. A second green pull request has to wait until the first
-# merge has updated its branch, or the ruleset rejects it as out of date.
+# Serialize merges. After one pull request merges, the others are behind
+# master until Dependabot rebases them.
 concurrency:
   group: dependabot-auto-merge
   cancel-in-progress: false
 
 jobs:
   handle-ci:
+    # Only pull_request CI can satisfy the ruleset. workflow_dispatch job
+    # checks are recorded on the commit and still do not count.
     if: >-
-      (github.event.workflow_run.event == 'pull_request' ||
-       github.event.workflow_run.event == 'workflow_dispatch') &&
+      github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.head_repository.id == github.event.repository.id &&
       (github.event.workflow_run.conclusion == 'success' ||
        github.event.workflow_run.conclusion == 'failure' ||
@@ -62,8 +63,7 @@ jobs:
               /required status check/i.test(errorMessage(error)) &&
               /expected/i.test(errorMessage(error));
 
-            // Same operation as `gh pr merge --auto --squash`. GitHub merges
-            // once the ruleset is satisfied, including after a later CI run.
+            // Same operation as `gh pr merge --auto --squash`.
             async function enableAutoMerge(pr) {
               try {
                 await github.graphql(
@@ -84,44 +84,51 @@ jobs:
               }
             }
 
-            // Merge master into the pull request branch. The update-branch API
-            // is off for this repo, and Dependabot ignores `@dependabot rebase`
-            // from github-actions[bot]. A push with GITHUB_TOKEN does not start
-            // pull_request workflows, so CI is dispatched explicitly.
-            async function updateWithBase(pr) {
-              let response;
-              try {
-                response = await github.rest.repos.merge({
-                  ...repo,
-                  base: pr.head.ref,
-                  head: base,
-                  commit_message: `Merge ${base} into ${pr.head.ref}`
-                });
-              } catch (error) {
-                if (error.status === 409) {
-                  core.warning(`#${pr.number} conflicts with ${base}, so it was left open.`);
-                  return false;
-                }
-                if (error.status === 404) {
-                  core.info(`#${pr.number} has no branch to update.`);
-                  return false;
-                }
-                throw error;
-              }
-              if (response.status === 204 || !response.data?.sha) {
-                core.info(`#${pr.number} already contains ${base}.`);
-                return false;
-              }
-              await github.rest.actions.createWorkflowDispatch({
-                ...repo,
-                workflow_id: run.workflow_id,
-                ref: pr.head.ref
+            async function isBehind(pr) {
+              const {data} = await github.rest.repos.compareCommitsWithBasehead({
+                ...repo, basehead: `${base}...${pr.head.sha}`
               });
-              core.info(`Merged ${base} into #${pr.number} (${response.data.sha}) and dispatched CI.`);
-              return true;
+              return data.behind_by > 0;
+            }
+
+            // Dependabot ignores `@dependabot rebase` from github-actions[bot].
+            // A merge commit pushed with GITHUB_TOKEN does not start pull_request
+            // CI, and it makes Dependabot stop rebasing the branch. Closing and
+            // reopening is the trigger Dependabot does honor, and the rebase
+            // commits stay Dependabot's, so the new pull_request checks count.
+            async function requestDependabotRebase(pr) {
+              const marker = `dependabot-rebase-request:${pr.head.sha}`;
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                ...repo, issue_number: pr.number, per_page: 100
+              });
+              if (comments.some(comment => (comment.body || '').includes(marker))) {
+                core.info(`#${pr.number} was already asked to rebase ${pr.head.sha.slice(0, 7)}.`);
+                return;
+              }
+              await github.rest.issues.createComment({
+                ...repo,
+                issue_number: pr.number,
+                body: [
+                  marker,
+                  '',
+                  'This pull request is behind master, so the current checks cannot satisfy the ruleset.',
+                  'Closing and reopening it so Dependabot rebases onto master.'
+                ].join('\n')
+              });
+              await github.rest.pulls.update({...repo, pull_number: pr.number, state: 'closed'});
+              const {data: reopened} = await github.rest.pulls.update({
+                ...repo, pull_number: pr.number, state: 'open'
+              });
+              try {
+                await enableAutoMerge(reopened);
+              } catch (error) {
+                core.warning(`Could not enable auto-merge for #${pr.number}: ${errorMessage(error)}`);
+              }
+              core.info(`Closed and reopened #${pr.number} so Dependabot rebases onto ${base}.`);
             }
 
             async function afterSuccessfulMerge(mergedNumber) {
+              // A merge made with GITHUB_TOKEN does not trigger push CI.
               await github.rest.actions.createWorkflowDispatch({
                 ...repo, workflow_id: run.workflow_id, ref: base
               });
@@ -132,13 +139,8 @@ jobs:
               });
               for (const other of open) {
                 if (other.number === mergedNumber || !isDependabot(other)) continue;
-                const updated = await updateWithBase(other);
-                if (!updated) continue;
-                try {
-                  await enableAutoMerge(other);
-                } catch (error) {
-                  core.warning(`Could not enable auto-merge for #${other.number}: ${errorMessage(error)}`);
-                }
+                if (!(await isBehind(other))) continue;
+                await requestDependabotRebase(other);
               }
             }
 
@@ -166,7 +168,6 @@ jobs:
               });
             }
 
-            // A newer run or rerun on the same head can supersede this event.
             const {data: {workflow_runs: runs}} = await github.rest.actions.listWorkflowRuns({
               ...repo, workflow_id: run.workflow_id, event: run.event,
               branch: run.head_branch, head_sha: run.head_sha, per_page: 1
@@ -225,7 +226,6 @@ jobs:
               mergeResult = data;
             } catch (error) {
               let fresh = (await github.rest.pulls.get(pull)).data;
-              // Auto-merge may be finishing this pull request as the call lands.
               if (!fresh.merged && fresh.state === 'open' && error.status === 405 && !rulesetExpectsFreshChecks(error)) {
                 for (let attempt = 0; attempt < 5 && !fresh.merged && fresh.state === 'open'; attempt++) {
                   await new Promise(resolve => setTimeout(resolve, 3000));
@@ -238,9 +238,8 @@ jobs:
                 core.info('The pull request head changed before the merge.');
                 return;
               } else if (rulesetExpectsFreshChecks(error)) {
-                core.info(`#${pr.number} is behind ${base}. Merging ${base} in so the required checks can run again.`);
-                const updated = await updateWithBase(fresh);
-                if (updated) await enableAutoMerge(fresh);
+                core.info(`#${pr.number} is behind ${base}. Asking Dependabot to rebase.`);
+                await requestDependabotRebase(fresh);
                 return;
               } else {
                 throw error;
