@@ -116,9 +116,19 @@ jobs:
                 ].join('\n')
               });
               await github.rest.pulls.update({...repo, pull_number: pr.number, state: 'closed'});
-              const {data: reopened} = await github.rest.pulls.update({
-                ...repo, pull_number: pr.number, state: 'open'
-              });
+              let reopened;
+              let reopenError;
+              for (let attempt = 0; attempt < 3 && !reopened; attempt++) {
+                try {
+                  ({data: reopened} = await github.rest.pulls.update({
+                    ...repo, pull_number: pr.number, state: 'open'
+                  }));
+                } catch (error) {
+                  reopenError = error;
+                  await new Promise(resolve => setTimeout(resolve, 2000));
+                }
+              }
+              if (!reopened) throw reopenError;
               try {
                 await enableAutoMerge(reopened);
               } catch (error) {
