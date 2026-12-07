@@ -36,7 +36,7 @@ gem "tzinfo-data", platforms: [ :windows, :jruby ]
 gem "bootsnap", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.0"
 
 # Ordering of SQL relations
