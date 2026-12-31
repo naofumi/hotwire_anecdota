@@ -1,0 +1,254 @@
+name: Dependabot auto-merge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+# Serialize merges. After one pull request merges, the others are behind
+# master until a non-GITHUB_TOKEN update brings them current.
+concurrency:
+  group: dependabot-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  handle-ci:
+    # Only pull_request CI can satisfy the ruleset. workflow_dispatch job
+    # checks are recorded on the commit and still do not count.
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id &&
+      (github.event.workflow_run.conclusion == 'success' ||
+       github.event.workflow_run.conclusion == 'failure' ||
+       github.event.workflow_run.conclusion == 'timed_out')
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Handle Dependabot CI result
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          UPDATE_TOKEN: ${{ secrets.DEPENDABOT_UPDATE_TOKEN }}
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const repo = context.repo;
+            const repoId = context.payload.repository.id;
+            const base = 'master';
+
+            if (run.path !== '.github/workflows/ci.yml' || !run.head_sha) return;
+
+            const isDependabot = pr =>
+              pr.user?.login === 'dependabot[bot]' &&
+              pr.user?.type === 'Bot' &&
+              pr.base.ref === base &&
+              pr.base.repo?.id === repoId &&
+              pr.head.repo?.id === repoId;
+
+            const matchesRun = pr =>
+              pr.state === 'open' &&
+              isDependabot(pr) &&
+              pr.head.ref === run.head_branch &&
+              pr.head.sha === run.head_sha;
+
+            const errorMessage = error =>
+              `${error.response?.data?.message || ''}\n${error.message || ''}`;
+
+            // strict_required_status_checks_policy reports this when the pull
+            // request is behind master, even if CI succeeded on the old head.
+            const rulesetExpectsFreshChecks = error =>
+              error.status === 405 &&
+              /required status check/i.test(errorMessage(error)) &&
+              /expected/i.test(errorMessage(error));
+
+            // Same operation as `gh pr merge --auto --squash`.
+            async function enableAutoMerge(pr) {
+              try {
+                await github.graphql(
+                  `mutation($id: ID!) {
+                    enablePullRequestAutoMerge(input: {pullRequestId: $id, mergeMethod: SQUASH}) {
+                      pullRequest { number }
+                    }
+                  }`,
+                  {id: pr.node_id}
+                );
+                core.info(`Enabled squash auto-merge for #${pr.number}.`);
+              } catch (error) {
+                if (/already/i.test(errorMessage(error))) {
+                  core.info(`Squash auto-merge is already enabled for #${pr.number}.`);
+                  return;
+                }
+                throw error;
+              }
+            }
+
+            async function isBehind(pr) {
+              const {data} = await github.rest.repos.compareCommitsWithBasehead({
+                ...repo, basehead: `${base}...${pr.head.sha}`
+              });
+              return data.behind_by > 0;
+            }
+
+            // Close/reopen with GITHUB_TOKEN starts pull_request CI in
+            // action_required, and Dependabot does not rebase on that reopen.
+            // A PAT or GitHub App token merges master in; that push is not
+            // GITHUB_TOKEN, so pull_request CI runs and the ruleset can see it.
+            // [dependabot skip] lets Dependabot force-push over this commit later.
+            async function updateBehindPull(pr) {
+              try {
+                await enableAutoMerge(pr);
+              } catch (error) {
+                core.warning(`Could not enable auto-merge for #${pr.number}: ${errorMessage(error)}`);
+              }
+              const token = process.env.UPDATE_TOKEN;
+              if (!token) {
+                core.warning(`#${pr.number} is behind ${base}. DEPENDABOT_UPDATE_TOKEN is not set, so the branch was left unchanged.`);
+                return;
+              }
+              const updater = getOctokit(token);
+              try {
+                const response = await updater.rest.repos.merge({
+                  ...repo,
+                  base: pr.head.ref,
+                  head: base,
+                  commit_message: `Merge ${base} into ${pr.head.ref}\n\n[dependabot skip]`
+                });
+                if (response.status === 204 || !response.data?.sha) {
+                  core.info(`#${pr.number} already contains ${base}.`);
+                  return;
+                }
+                core.info(`Merged ${base} into #${pr.number} as ${response.data.sha}.`);
+              } catch (error) {
+                if (error.status === 409) {
+                  core.warning(`#${pr.number} conflicts with ${base}, so it was left for Dependabot.`);
+                  return;
+                }
+                throw error;
+              }
+            }
+
+            async function afterSuccessfulMerge(mergedNumber) {
+              // A merge made with GITHUB_TOKEN does not trigger push CI.
+              await github.rest.actions.createWorkflowDispatch({
+                ...repo, workflow_id: run.workflow_id, ref: base
+              });
+              core.info(`Dispatched CI on ${base}.`);
+
+              const open = await github.paginate(github.rest.pulls.list, {
+                ...repo, state: 'open', base, per_page: 100
+              });
+              for (const other of open) {
+                if (other.number === mergedNumber || !isDependabot(other)) continue;
+                if (!(await isBehind(other))) continue;
+                await updateBehindPull(other);
+              }
+            }
+
+            async function findMergedDependabotPull() {
+              const {data: closed} = await github.rest.pulls.list({
+                ...repo,
+                state: 'closed',
+                base,
+                head: `${repo.owner}:${run.head_branch}`,
+                per_page: 20
+              });
+              return closed.find(pr =>
+                pr.merged_at && pr.head?.sha === run.head_sha && isDependabot(pr)
+              ) || null;
+            }
+
+            async function requiredChecksPassed() {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+                ...repo, run_id: run.id, filter: 'latest', per_page: 100
+              });
+              const requiredChecks = ['scan_ruby', 'lint', 'test'];
+              return requiredChecks.every(name => {
+                const matchingJobs = jobs.filter(job => job.name === name);
+                return matchingJobs.length === 1 && matchingJobs[0].conclusion === 'success';
+              });
+            }
+
+            const {data: {workflow_runs: runs}} = await github.rest.actions.listWorkflowRuns({
+              ...repo, workflow_id: run.workflow_id, event: run.event,
+              branch: run.head_branch, head_sha: run.head_sha, per_page: 1
+            });
+            const latest = runs?.[0];
+            if (!latest || latest.id !== run.id || latest.run_attempt !== run.run_attempt ||
+                latest.status !== 'completed' || latest.conclusion !== run.conclusion) {
+              core.info('A newer CI run or attempt superseded this result.');
+              return;
+            }
+
+            const {data: candidates} = await github.rest.pulls.list({
+              ...repo, state: 'open', base, head: `${repo.owner}:${run.head_branch}`
+            });
+            const candidate = candidates.find(matchesRun);
+            if (!candidate) {
+              if (run.conclusion === 'success' && await requiredChecksPassed()) {
+                const merged = await findMergedDependabotPull();
+                if (merged) {
+                  core.info(`#${merged.number} already merged for this CI result. Updating the other Dependabot pull requests.`);
+                  await afterSuccessfulMerge(merged.number);
+                  return;
+                }
+              }
+              core.info('No open Dependabot PR on master matches the tested head.');
+              return;
+            }
+
+            if (run.conclusion === 'success' && !await requiredChecksPassed()) {
+              core.info('The run did not pass all three required jobs.');
+              return;
+            }
+
+            const pull = {...repo, pull_number: candidate.number};
+            const {data: pr} = await github.rest.pulls.get(pull);
+            if (!matchesRun(pr)) {
+              core.info('The pull request changed after this run.');
+              return;
+            }
+
+            if (run.conclusion === 'failure' || run.conclusion === 'timed_out') {
+              await github.rest.issues.addAssignees({
+                ...repo, issue_number: pr.number, assignees: ['naofumi']
+              });
+              core.info(`Assigned #${pr.number} to naofumi after CI ${run.conclusion}.`);
+              return;
+            }
+            if (pr.draft) return;
+
+            let mergeResult = null;
+            try {
+              const {data} = await github.rest.pulls.merge({
+                ...pull, sha: run.head_sha, merge_method: 'squash'
+              });
+              if (!data.merged) throw new Error(data.message || 'Merge was not completed.');
+              mergeResult = data;
+            } catch (error) {
+              let fresh = (await github.rest.pulls.get(pull)).data;
+              if (!fresh.merged && fresh.state === 'open' && error.status === 405 && !rulesetExpectsFreshChecks(error)) {
+                for (let attempt = 0; attempt < 5 && !fresh.merged && fresh.state === 'open'; attempt++) {
+                  await new Promise(resolve => setTimeout(resolve, 3000));
+                  fresh = (await github.rest.pulls.get(pull)).data;
+                }
+              }
+              if (fresh.merged) {
+                mergeResult = {merged: true, sha: fresh.merge_commit_sha};
+              } else if (error.status === 409) {
+                core.info('The pull request head changed before the merge.');
+                return;
+              } else if (rulesetExpectsFreshChecks(error)) {
+                core.info(`#${pr.number} is behind ${base}. Updating the branch with DEPENDABOT_UPDATE_TOKEN.`);
+                await updateBehindPull(fresh);
+                return;
+              } else {
+                throw error;
+              }
+            }
+
+            core.info(`Squash-merged #${pr.number} as ${mergeResult.sha}.`);
+            await afterSuccessfulMerge(pr.number);

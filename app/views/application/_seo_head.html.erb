@@ -1,0 +1,9 @@
+<%= display_meta_tags(default_meta_tags(
+                        url: canonical_url,
+                        title: seo_title,
+                        description: seo_description,
+                        type: seo_og_type
+                      )) %>
+<link rel="canonical" href="<%= canonical_url %>">
+<link rel="alternate" type="application/atom+xml" title="<%= SeoHelper::SITE_NAME %>" href="<%= "#{SeoHelper::SITE_ORIGIN}/feed.xml" %>">
+<%= seo_json_ld_tag if content_page? %>

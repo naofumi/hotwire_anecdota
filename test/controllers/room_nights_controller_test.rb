@@ -17,13 +17,9 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create room_night" do
     assert_difference("RoomNight.count") do
-      post room_nights_url, params: {
-        room_night: {
-          date: "2030-01-01",
-          reservation_id: reservations(:masuo).id,
-          room_id: rooms(:single_1).id
-        }
-      }
+      post room_nights_url,
+           params: { room_night: { booking_id: @room_night.booking_id, date: @room_night.date,
+                                   room_id: @room_night.room_id } }
     end
 
     assert_redirected_to room_night_url(RoomNight.last)
@@ -49,14 +45,9 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should update room_night" do
-    patch room_night_url(@room_night), params: {
-      room_night: {
-        date: @room_night.date,
-        reservation_id: @room_night.reservation_id,
-        room_id: @room_night.room_id
-      }
-    }
-
+    patch room_night_url(@room_night),
+          params: { room_night: { booking_id: @room_night.booking_id, date: @room_night.date,
+                                  room_id: @room_night.room_id } }
     assert_redirected_to room_night_url(@room_night)
   end
 

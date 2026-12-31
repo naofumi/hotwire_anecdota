@@ -8,18 +8,20 @@
   <div class="max-w-3xl px-2 mx-auto mt-12">
     <%= render "content_breadcrumbs", current_page: %>
   </div>
-  <div class="max-w-3xl px-2 mx-auto flex gap-8 justify-between items-stretch mt-4">
+  <div class="max-w-3xl px-2 mx-auto mt-4 flex flex-col gap-8 items-stretch justify-between md:flex-row">
     <div style="view-transition-name: <%= view_transition_name(current_page.data.key_image) %>"
       class="section__key-image section__key-image--<%= current_page.data.key_image %>">
       <h1 class="section__title">
         <%= current_page.data.title %>
       </h1>
-      <p class="section__subtitle">
-        <%= current_page.data.subtitle %>
-      </p>
+      <% if current_page.data.subtitle.present? %>
+        <p class="section__subtitle">
+          <%= current_page.data.subtitle %>
+        </p>
+      <% end %>
     </div>
-    <div class="flex-2 flex flex-row-reverse">
-      <div class="w-fit">
+    <div class="flex flex-row-reverse md:flex-2">
+      <div class="w-fit max-w-full">
         <% if current_page.children.any? %>
           <%= render "page_children", page: current_page %>
         <% end %>

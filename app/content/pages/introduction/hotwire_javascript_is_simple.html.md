@@ -7,31 +7,27 @@ order: 40
 published: true
 ---
 
-## Hotwireは入門書レベルのJavaScriptで書ける --- you-can-write-hotwire-with-tutorial-level-javascript
+Hotwire で書く JavaScript は、入門書レベルの範囲で足りることが多いです。高度な言語機能が前提にはなりません。実ファイルは [controllers](https://github.com/naofumi/hotwire_anecdota/tree/master/app/javascript/controllers) を参照してください。
 
-Hotwireは入門書程度のJavaScriptで十分に書けます。ReactのようにJavaScriptの高度な理解が要求されることはありません。
+## なぜ単純で足りるか --- you-can-write-hotwire-with-tutorial-level-javascript
 
-* Hotwireでは**高階関数はほとんど使いません**。`Array.forEach()`とか`Array.filter()`などの初歩的なものを使ってDOM操作はしますが、高階関数を意識することはまずありません。
-* Hotwireでは**async awaitやPromise、コールバック等は滅多に書きません**
-   * Reactでasync await等が必要になるのはほとんどが`fetch()`というでサーバと通信をするときだけです。それさえなければ、async awaitの必要性は激減します
-   * Hotwireの場合は、`fetch()`はすべてTurboが担当します。そしてTurboは通常はJavaScriptすら必要なく、HTMLの属性を書くだけで十分です。もちろんasync awaitは登場しません
+* 高階関数を意識して書く場面は少ない（`forEach` / `filter` 程度の DOM 操作が中心）
+* `async` / `await`、Promise、複雑なコールバックはほとんど出ない
+  * React 側でそれらが必要になる主因は `fetch` によるサーバ通信
+  * Hotwire では通信は Turbo が担い、多くは HTML 属性で足りる
 
-Hotwireの方が入門者、もしくはJavaScriptに特に詳しくないウェブデザイナーにとって優しいライブラリーと言えます。
+入門者や、JavaScript 専業でないデザイナーにも扱いやすい、というのがここでの主張です。JS を避ける話ではなく、必要な分は書く、という話は [JavaScriptは積極的に使おう](/introduction/you-should-use-javascript) へ。
 
-## 実際のJavaScript入門書を見てみる --- javascript-introduction
+## 入門書の範囲で足りる --- javascript-introduction
 
-先日、[「1冊ですべて身につくJavaScript入門講座」](https://amzn.asia/d/3cE80DK)を購入して読んでみました。
+[「1冊ですべて身につくJavaScript入門講座」](https://amzn.asia/d/3cE80DK) で扱う範囲は概ね次のとおりです。
 
-この入門書で学習するJavaScriptの範囲は下記のものです。
+* `document.querySelector()` などのセレクタ
+* `element.addEventListener()` などのイベント処理
+* `element.textContent` / `element.classList` などの DOM 操作
+* 関数定義、`for` / `if`
+* `Array` / `Object` の基本操作
 
-* `document.querySelector()`などのセレクタ
-* `element.addEventListener()`などのイベント処理
-* `element.textContent`, `element.classList`などのDOM操作
-* 関数の定義の仕方
-* `for`文、`if`文
-* `Array`や`Object`への基本的な値の出し入れ
-
-「これじゃ全然足りない！もっとJavaScriptをちゃんと勉強しないと現場で使えない」とお思いかもしれませんが、**私が[本サイトで書いているStimulus Controller](https://github.com/naofumi/hotwire_anecdota/tree/master/app/javascript/controllers)はこれでほぼカバーできます**。JavaScript classの基本、三項演算子、`setInterval()`を追加すれば良い程度です。
+本サイトの Stimulus Controller は、これに class の基本・三項演算子・`setInterval()` 程度を足せばほぼカバーできます。
 
 ![javascript-intro-book.webp](content_images/javascript-intro-book.webp "max-w-[300px] mx-auto")
-

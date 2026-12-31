@@ -1,11 +1,11 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.1.3.1"
+gem "rails", "~> 8.1.4.1"
 # Asset pipeline for Rails [https://github.com/rails/propshaft/blob/main/UPGRADING.md]
 gem "propshaft"
 # Use sqlite3 as the database for Active Record
-gem "sqlite3", ">= 2.8"
+gem "sqlite3", ">= 2.10.2"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 8.0.2"
 # Bundle and transpile JavaScript [https://github.com/rails/jsbundling-rails]
@@ -20,6 +20,8 @@ gem "cssbundling-rails"
 gem "jbuilder"
 # Use Redis adapter to run Action Cable in production
 gem "redis", ">= 5.4.1"
+# Action Cable depends on websocket-driver. 0.9.0 fixes GHSA-pf93-24xc-xgxc.
+gem "websocket-driver", ">= 0.9.0"
 
 # Use Kredis to get higher-level data types in Redis [https://github.com/rails/kredis]
 # gem "kredis"
@@ -34,7 +36,7 @@ gem "tzinfo-data", platforms: [ :windows, :jruby ]
 gem "bootsnap", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 2.0"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", "~> 2.0"
 
 # Ordering of SQL relations
@@ -44,6 +46,9 @@ gem "thruster"
 
 # Mainly for OGP, twitter cards, etc.
 gem "meta-tags"
+
+# Ruby 4 no longer ships benchmark as a default gem. Used by /statics/benchmark.
+gem "benchmark"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -72,6 +77,6 @@ gem "sitepress-rails", "~> 4.1.1"
 
 gem "markdown-rails", "~> 2.2"
 
-gem "rouge", "~> 5.0"
+gem "rouge", "~> 5.1"
 
 gem "rack-cors"

@@ -4,6 +4,7 @@ description: "StimulusでJavaScriptの単位をControllerと呼ぶ理由を、�
 section: Concept
 layout: article
 order: 500
+published: false
 ---
 
 ## Stimulus Controllerのイメージ

@@ -1,6 +1,7 @@
 require_relative "boot"
 
 require "rails/all"
+require_relative "../lib/canonical_path_redirect"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -26,5 +27,7 @@ module TailwindRails
     # config.eager_load_paths << Rails.root.join("extras")
     config.i18n.available_locales = [ :ja, :en ]
     config.i18n.default_locale = :ja
+
+    config.middleware.insert_before 0, CanonicalPathRedirect
   end
 end

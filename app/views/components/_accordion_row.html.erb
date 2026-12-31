@@ -1,17 +1,17 @@
-<div class="py-4 border-b border-gray-300"
+<div class="py-4 border-b border-orange-100"
      data-controller="accordion">
-  <button class="group w-full flex justify-between text-xl cursor-pointer"
+  <button class="group w-full flex justify-between gap-4 text-left text-lg sm:text-xl text-gray-900 cursor-pointer hover:text-orange-700"
           data-action="click->accordion#toggle"
           data-accordion-target="trigger"
           aria-expanded="false">
-    <span><%= title %></span>
-    <div class="group-aria-[expanded=true]:rotate-180 pt-2 transition-all duration-300">
+    <span class="font-light"><%= title %></span>
+    <div class="shrink-0 group-aria-[expanded=true]:rotate-180 pt-1 transition-all duration-300 text-orange-500">
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
         <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5"/>
       </svg>
     </div>
   </button>
-  <div data-accordion-target="revealable" class="h-0 overflow-hidden transition-all duration-300 text-sm">
-    <div class="mt-4"><%= yield %></div>
+  <div data-accordion-target="revealable" class="h-0 overflow-hidden transition-all duration-300 text-sm text-gray-600">
+    <div class="mt-4 leading-relaxed"><%= yield %></div>
   </div>
 </div>

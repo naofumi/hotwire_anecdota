@@ -7,20 +7,16 @@ order: 10
 published: true
 ---
 
-このサイトは、下記の方を念頭に作成しています。
+動くデモとコードを通して、Hotwire で何ができるか、どう組み立てるかを紹介します。入門の手順書ではなく、ある程度触ったあとで全体像や実務の型を掴みたい人向けです。
 
-* 技術選定する立場で、Hotwireで何ができるかを知りたい人
-* すでにある程度Hotwireを学んだものの、今一つピンときていない人。もしくはベストプラクティスを知りたい人
+想定している読者:
 
-**具体的なコードと動くデモを通して**、Hotwireで何ができるか、どうやってそれを実現するかを紹介します。
+* 技術選定の立場で、Hotwire の射程を見たい人
+* 学習はしたがピンとこない、またはベストプラクティスを知りたい人
 
-[コードはすべてGitHubで公開しています](https://github.com/naofumi/hotwire_anecdota)。デモへのリンクは随時紹介します。
-
-一方でHotwireを基本から学びたい人を念頭にしているわけではありませんのでご了承ください。
+コードは [GitHub](https://github.com/naofumi/hotwire_anecdota) にあります。入口は [コンテンツ一覧](/directory) から。
 
 ## 技術構成 --- tech-stack
-
-このサイトは主に下記の技術で構成されています。
 
 * [Ruby on Rails](https://rubyonrails.org/)
 * [Sitepress](https://github.com/sitepress/sitepress)
@@ -31,4 +27,4 @@ published: true
 
 ## ローカルでのインストール --- local-installation
 
-[GitHubのREADME](https://github.com/naofumi/hotwire_anecdota)をご確認ください。
+[GitHub の README](https://github.com/naofumi/hotwire_anecdota) を参照してください。

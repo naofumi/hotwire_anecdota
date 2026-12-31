@@ -1,12 +1,11 @@
 module MetaTagHelper
-  def default_meta_tags(url: request.original_url, title: "Hotwire Anecdota", description: "")
+  def default_meta_tags(url: request.original_url, title: "Hotwire Anecdota", description: "", type: "website")
     image = image_url("ogp.webp")
     {
       og: {
         site_name: "Hotwire Anecdota",
         title:,
-        # description: '',
-        type: "website",
+        type:,
         url:,
         image: image,
         thumbnail: image,

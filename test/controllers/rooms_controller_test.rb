@@ -15,6 +15,14 @@ class RoomsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test "should create room" do
+    assert_difference("Room.count") do
+      post rooms_url, params: { room: { number: @room.number } }
+    end
+
+    assert_redirected_to room_url(Room.last)
+  end
+
   test "should show room" do
     get room_url(@room)
     assert_response :success

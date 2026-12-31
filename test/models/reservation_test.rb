@@ -52,7 +52,7 @@ class ReservationTest < ActiveSupport::TestCase
                                   requested_room: rooms(:single_1),
                                   check_in: Date.new(2030, 1, 1),
                                   check_out: Date.new(2030, 1, 2))
-    reservation.save
+    assert reservation.save
     assert_not reservation.room_nights.empty?
     assert_equal 1, reservation.room_nights.size
     assert_equal Date.new(2030, 1, 1), reservation.room_nights.first.date

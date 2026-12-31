@@ -1,5 +1,6 @@
 ---
 title: Chart.js埋め込み
+subtitle: Stimulusで外部ライブラリを埋め込む
 description: "ERBページへChart.jsを埋め込み、Stimulusからスライダー操作に応じてグラフを更新する実装を解説します。ValuesでRailsからJSONデータを受け渡し、変更コールバックでChartを再描画し、connectとdisconnectのライフサイクルで外部ライブラリを安全に初期化・破棄する方法を示します。"
 layout: article
 order: 130
@@ -17,18 +18,18 @@ descriptors:
 
 ---
 
-ここで作るのは下記のようなUIです。Stimulusを使って、ERBのページにChart.jsを埋め込み、かつChart.jsの表示をインタラクティブに変更しています。
+ERBのページにChart.jsを埋め込み、Stimulusからスライダー操作に応じてグラフを更新します。
 
 ![chartjs.mov](content_images/chartjs.mov "mx-auto")
 
 ## 考えるポイント --- thinking-points
 
 * [Chart.js](https://www.chartjs.org)を使ってChartを表示するのが目的です 
-* StimulusはChart.jsなどの外部ライバラリを埋め込むのに非常に適しています。
+* StimulusはChart.jsなどの外部ライブラリを埋め込むのに非常に適しています。
     * Stimulusはライフサイクルフックの`connect()`や`disconnect()`を提供しています。`DOMContentLoaded`などの頼るのではなく[MutationObserver API](https://developer.mozilla.org/ja/docs/Web/API/MutationObserver)を使用しているため、インタラクティブにDOMが変更されるページに適しています。
     * Stimulus Valuesステートは`data-*-values`HTML属性と同期されるため、埋め込まれたライブラリ(今回はChart.js)とHTMLを簡単に連携できます。
 
-なおReactの場合はインテグレーションである[react-chartjs-2](https://github.com/reactchartjs/react-chartjs-2)を使うことが多いかと思いますが、Stimulusを使うとインテグラーションがなくても簡単にChart.jsをラップできます。
+なおReactの場合はインテグレーションである[react-chartjs-2](https://github.com/reactchartjs/react-chartjs-2)を使うことが多いかと思いますが、Stimulusを使うとインテグレーションがなくても簡単にChart.jsをラップできます。
 
 ## コード --- code
 

@@ -1,5 +1,6 @@
 ---
 title: トースト
+subtitle: 送信後の一時通知を差し込む
 description: "フォーム処理後に一時通知を表示するトーストを、Railsのflash、Turbo、Stimulus、CSSで実装します。通知HTMLの存在を基本状態とし、アニメーション中だけValuesで制御して削除する方法や、Turbo DriveとStreamsにおけるflashとflash.nowの使い分けを解説します。"
 layout: article
 order: 90
@@ -23,10 +24,7 @@ descriptors:
     - /concepts/stimulus-tips.html.md
 ---
 
-トーストは一時的な通知を表示するUIです。特に表示されてから
-例えば`<form>`リクエストの送信後に表示して、成功したことをユーザに伝えるのに使います。
-
-ここで作るのは下記のようなUIです。（「更新」ボタンを押した後にトーストが表示されます）
+フォーム送信のあと、成功や失敗を短い通知で伝えます。HTMLの有無を基本状態にし、消える瞬間だけアニメーション用のValuesを足します。
 
 ![toast.mov](content_images/toast.mov "mx-auto max-w-[500px]")
 
@@ -76,7 +74,7 @@ descriptors:
             </div>
             <div class="ml-4 flex flex-shrink-0">
               <button type="button"
-                      class="inline-flex rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                      class="inline-flex rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
                       data-action="click->global-notification#close"
               >
                 <span class="sr-only">Close</span>
