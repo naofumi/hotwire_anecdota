@@ -1,8 +1,8 @@
 default: &default
   common:
     - from: /tech_selection/what_is_hoge
-      to: /tech_selection/what_is_hotwire
-      status: 302
+      to: /introduction/techinical_aspects_of_hotwire
+      status: 301
 
 development:
   <<: *default

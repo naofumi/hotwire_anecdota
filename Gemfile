@@ -47,6 +47,9 @@ gem "thruster"
 # Mainly for OGP, twitter cards, etc.
 gem "meta-tags"
 
+# Ruby 4 no longer ships benchmark as a default gem. Used by /statics/benchmark.
+gem "benchmark"
+
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem "debug", platforms: [ :mri, :windows ], require: "debug/prelude"

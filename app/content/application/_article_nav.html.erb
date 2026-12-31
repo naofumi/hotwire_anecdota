@@ -1,0 +1,18 @@
+<% if previous_article || next_article %>
+  <nav class="mt-16 flex flex-col gap-4 border-t border-orange-200/70 pt-8 sm:flex-row sm:justify-between" aria-label="前後の記事">
+    <div>
+      <% if previous_article %>
+        <p class="text-xs font-light tracking-wide text-gray-500">前の記事</p>
+        <%= link_to previous_article.data.title, previous_article.request_path,
+                    class: "mt-1 inline-block text-base font-light text-orange-600 hover:text-orange-500" %>
+      <% end %>
+    </div>
+    <div class="sm:text-right">
+      <% if next_article %>
+        <p class="text-xs font-light tracking-wide text-gray-500">次の記事</p>
+        <%= link_to next_article.data.title, next_article.request_path,
+                    class: "mt-1 inline-block text-base font-light text-orange-600 hover:text-orange-500" %>
+      <% end %>
+    </div>
+  </nav>
+<% end %>
