@@ -2,242 +2,243 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://frontend.naofumi.dev/</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts</loc>
+    <lastmod>2026-05-18</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/a-links-and-forms</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/approach</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/components</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/how-to-start</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/jquery-issues</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/partial-helper-components</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/post-redirect-get</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/server-perspective-frames-vs-streams</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/should_stimulus_controllers_change_classes</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/stimulus-component</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/stimulus-core-concept</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/stimulus-tips</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/stimulus-typical-structure</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/turbo-network-lag</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/turbo-or-stimulus</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/why-avoid-rendering-html-in-stimulus</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/concepts/why-is-hotwire-fast</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/directory</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples</loc>
+    <lastmod>2026-05-18</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/accordion</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/carousel</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/chartjs</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/client-side-validation</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/drawer</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/dropdown</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/like_button</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/like_button/like-optimistic</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/like_button/like-turbo-drive</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/like_button/like-turbo-stream</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/modal</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/modal/modal-form-failure</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/modal/modal-form-success-and-hide</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/modal/modal-show-with-animation</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/search</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/side_panel</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/sidebar</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/store</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/store/store-react-state</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/store/store-server-state</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/store/store-stimulus-state</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/toast</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/toggle</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/examples/using_with_react</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction</loc>
+    <lastmod>2026-03-10</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/about_this_site</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/complex_ui</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-20</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/dangers_of_replacement</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/history</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/hotwire-myths</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/hotwire_javascript_is_simple</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/key_difference_between_hotwire_and_react</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/modern-browsers-and-react-relevance</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/rails-frontend</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/techinical_aspects_of_hotwire</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/type_safety</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/unnecessary_stuff_in_react</loc>
-    <lastmod>2026-07-19</lastmod>
+    <lastmod>2026-07-21</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/introduction/you-should-use-javascript</loc>
-    <lastmod>2026-07-19</lastmod>
-  </url>
-  <url>
-    <loc>https://frontend.naofumi.dev/opinions</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/other_libraries</loc>
+    <lastmod>2024-12-06</lastmod>
   </url>
   <url>
     <loc>https://frontend.naofumi.dev/other_libraries/after_webpacker</loc>

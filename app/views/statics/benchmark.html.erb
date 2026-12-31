@@ -13,7 +13,7 @@
 
 <hr>
 
-<%= each_partial_result = Benchmark.measure do %>
+<% each_partial_result = Benchmark.measure do %>
   <% @elements.each do |element| %>
     <%= render partial: "element", locals: { element: } %>
   <% end %>
@@ -21,7 +21,7 @@
 
 <hr>
 
-<%= collection_partial_result = Benchmark.measure do %>
+<% collection_partial_result = Benchmark.measure do %>
   <%= render partial: "element", collection: @elements, as: :element %>
 <% end %>
 </div>

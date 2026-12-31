@@ -11,8 +11,10 @@ Rails.application.routes.draw do
   # root "components#index"
 
   Rails.application.config_for(:redirects)[:common].each do |config|
-    get config[:from], to: redirect(config[:to]), status: config[:status] || 301
+    get config[:from], to: redirect(config[:to], status: config[:status] || 301)
   end
+
+  get "feed.xml", to: "feeds#show", defaults: { format: :xml }, as: :feed
 
   sitepress_pages
   sitepress_root
