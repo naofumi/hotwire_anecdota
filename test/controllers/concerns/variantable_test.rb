@@ -3,21 +3,25 @@
 require "test_helper"
 
 class VariantableTest < ActionDispatch::IntegrationTest
-  class MockVariantableController < ApplicationController
-    include Variantable
+  test "users page shows the jQuery version when asked" do
+    get users_url, params: { variant: "jquery" }
 
-    set_available_variants :default_variant, :available_variant
+    assert_response :success
+    assert_select "h1", "Users jQuery version"
   end
 
-  test "private validated_variant returns variant if available" do
-    assert :available_variant, MockVariantableController.new.send(:validated_variant, :available_variant)
+  test "users page shows the Turbo Frames version when the variant is unknown" do
+    get users_url, params: { variant: "nope" }
+
+    assert_response :success
+    assert_select "h1", "Users Turbo Frames version"
   end
 
-  test "private validated_variant returns default if unavailable" do
-    assert :default_variant, MockVariantableController.new.send(:validated_variant, :unavailable_variant)
-  end
+  test "the chosen version sticks on the next visit" do
+    get users_url, params: { variant: "jquery" }
+    get users_url
 
-  test "available_variants returns correct values" do
-    assert [ :default_variant, :available_variant ], MockVariantableController.new.send(:available_variants)
+    assert_response :success
+    assert_select "h1", "Users jQuery version"
   end
 end

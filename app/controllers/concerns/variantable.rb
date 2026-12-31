@@ -1,4 +1,4 @@
-# module Variantable
+# = Variantable
 #
 # Set and retrieve variants with validation against pre-determined per-controller sets.
 #

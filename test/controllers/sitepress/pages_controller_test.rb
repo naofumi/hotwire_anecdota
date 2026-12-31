@@ -20,7 +20,6 @@ class SitepressPagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "meta[property='og:url'][content='https://frontend.naofumi.dev/introduction/about_this_site']",
                   count: 1
   end
-
   test "get /examples/store/store-server-state should display whole breadcrumbs" do
     get "/examples/store/store-server-state"
 

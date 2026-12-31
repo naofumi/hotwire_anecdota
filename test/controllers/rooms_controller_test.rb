@@ -17,10 +17,10 @@ class RoomsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create room" do
     assert_difference("Room.count") do
-      post rooms_url, params: { room: { number: "101", category: "single" } }
+      post rooms_url, params: { room: { category: @room.category, number: "999" } }
     end
 
-    assert_redirected_to room_url(Room.last)
+    assert_redirected_to room_url(Room.find_by!(number: "999"))
   end
 
   test "should show room" do

@@ -30,7 +30,7 @@ class TodosController < ApplicationController
   def update
     respond_to do |format|
       if @todo.update(todo_params)
-        if request.variant.mpa?
+        if request.variant.drive?
           format.html { redirect_to @todo }
           flash.notice = "Todo was successfully updated. (with Turbo Drive)"
         else
@@ -38,7 +38,7 @@ class TodosController < ApplicationController
           format.turbo_stream
         end
       else
-        if request.variant.mpa?
+        if request.variant.drive?
           format.html { render :edit, status: :unprocessable_content }
         else
           format.turbo_stream { render status: :unprocessable_content }

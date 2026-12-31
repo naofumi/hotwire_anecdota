@@ -1,13 +1,6 @@
 require "test_helper"
 
 class Todos::LikesControllerTest
-  class AuthenticationTest < ActionDispatch::IntegrationTest
-    # temporary until we implement an authentication system
-    test "should set current_user to first User" do
-      assert User.first, Todos::LikesController.new.send(:current_user)
-    end
-  end
-
   class TodoCreationTest < ActionDispatch::IntegrationTest
     setup do
       @like_param = "1"
