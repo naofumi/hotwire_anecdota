@@ -18,7 +18,7 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
   test "should create room_night" do
     assert_difference("RoomNight.count") do
       post room_nights_url,
-           params: { room_night: { booking_id: @room_night.booking_id, date: @room_night.date,
+           params: { room_night: { reservation_id: @room_night.reservation_id, date: Date.new(2026, 5, 3),
                                    room_id: @room_night.room_id } }
     end
 
@@ -34,7 +34,7 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
     get room_night_url(@room_night, format: :json)
 
     assert_response :success
-    body = JSON.parse(response.body)
+    body = response.parsed_body
     assert_equal @room_night.reservation_id, body["reservation_id"]
     assert_nil body["booking_id"]
   end
@@ -46,7 +46,7 @@ class RoomNightsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update room_night" do
     patch room_night_url(@room_night),
-          params: { room_night: { booking_id: @room_night.booking_id, date: @room_night.date,
+          params: { room_night: { reservation_id: @room_night.reservation_id, date: @room_night.date,
                                   room_id: @room_night.room_id } }
     assert_redirected_to room_night_url(@room_night)
   end

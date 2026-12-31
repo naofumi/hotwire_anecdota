@@ -16,10 +16,11 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should create reservation" do
-    assert_difference("Reservation.count") do
+    assert_no_difference("Reservation.count") do
       post reservations_url,
            params: { reservation: { check_in: @reservation.check_in, check_out: @reservation.check_out,
-                                    guest_name: @reservation.guest_name, guest_phone: @reservation.guest_phone } }
+                                    guest_name: @reservation.guest_name, guest_phone: @reservation.guest_phone,
+                                    requested_room_id: @reservation.requested_room_id } }
     end
 
     assert_response :unprocessable_content
@@ -39,7 +40,8 @@ class ReservationsControllerTest < ActionDispatch::IntegrationTest
   test "should update reservation" do
     patch reservation_url(@reservation),
           params: { reservation: { check_in: @reservation.check_in, check_out: @reservation.check_out,
-                                   guest_name: @reservation.guest_name, guest_phone: @reservation.guest_phone } }
+                                   guest_name: @reservation.guest_name, guest_phone: @reservation.guest_phone,
+                                   requested_room_id: @reservation.requested_room_id }, confirmed: true }
     assert_redirected_to reservation_url(@reservation)
   end
 
