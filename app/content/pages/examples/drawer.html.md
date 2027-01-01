@@ -1,6 +1,5 @@
 ---
 title: 引き出し
-subtitle: 離れたボタンと開閉状態を同期する
 description: "サーバから内容を取得する引き出しUIをTurbo FramesとStimulusで実装し、離れたボタンとの状態同期を解説します。広いControllerでValuesを共有する方法と、Controllerを分割してZustandを使う方法を比較し、状態、renderの流れやCSSによる表示制御を整理します。"
 layout: article
 order: 80
@@ -27,13 +26,13 @@ descriptors:
     - /concepts/jquery-issues
 ---
 
-ページを離れずに詳細を開き、離れたトリガーボタンと開閉状態を同期します。モーダルと同様、背後の画面状態を保ったまま使うUIです。
+引き出し(drawer)はよく使われるUIです。ページ遷移をせずに詳細を表示するのに使います。モーダルと同様、裏の画面のステートを維持したい場合に使用します。
 
-Reactでいう[コンポーネント間で state を共有する](https://ja.react.dev/learn/sharing-state-between-components)問題を、Stimulus ValuesとZustandの二通りで比べます。
+今回の特徴として、引き出しのステートだけでなく、離れたところにある開閉トリガーボタンとのステートの共有方法を考えます。Reactの場合は[コンポーネント間で state を共有する](https://ja.react.dev/learn/sharing-state-between-components)問題として紹介されているものです。
 
-![drawer.mov](content_images/drawer.mov "mx-auto max-w-full")
+![drawer.mov](content_images/drawer.mov "mx-auto mt-8")
 
-## 考えるポイント --- points-to-consider
+##考えるポイント --- points-to-consider
 
 * サーバとの非同期通信
   * 引き出しの中身を表示するのに使用する。Turboを使用します。
@@ -44,7 +43,7 @@ Reactでいう[コンポーネント間で state を共有する](https://ja.rea
   * Stimulus版ではStimulusのValuesを使用します。引き出しと開閉トリガーボタンでステートを共有するために、各要素を内包するだけの**広い範囲をカバーするStimulus controller**を使用します。
   * Zustand版でもStimulusのValuesを使用します。ただし引き出しと開閉トリガーボタンを別controllerで管理するため、**２つのStimulus Controller間でstateを共有する必要があります**。そのために別途Zustandのstateと同期させます。
 
-![StimulusとZustandの組み合わせ](content_images/stimulus-zustand.webp "mx-auto mt-8")
+![StimlusとZustandの組み合わせ](content_images/stimulus-zustand.webp "mx-auto mt-8")
 
 なお今回のデモではアクセシビリティ等の考慮はあまり行っていません。
 
@@ -95,11 +94,12 @@ Reactでいう[コンポーネント間で state を共有する](https://ja.rea
 </html>
 ```
 
-* 外側の `data-controller="slide-drawer"` で Controller 接続。初期は `shown-value="false"`（閉）
-* `<%= yield %>` にメインタブ画面が入る
-* `#slide-drawer` は枠だけ。中身は `<turbo-frame id="slide_drawer">` へサーバから挿入
-* 閉じるボタンと背景幕はどちらも `slide-drawer#hide`
-* 枠と背景の表示は `aria-hidden` を CSS 擬似セレクタで見る（初期 `true`）
+* 一番上の`<div data-controller="slide-drawer" ...>`の箇所で`SlideDrawerController` Stimulus controllerと接続しています。初期状態では引き出しは閉じていますので、`data-slide-drawer-shown-value="false"`としています。ここを"true"にすれば初期状態を開いた状態にできます。
+* `<%= yeild %>`の箇所はタブボタン（開閉トリガーのボタン）がある画面(メイン画面)が挿入されます(下記)。
+* `<div id="slide-drawer">`は引き出しのコードです。ここに記載しているのは引き出しの「枠」であり、引き出しの中身はサーバから取得され、`<turbo-frame_tag id="slide_drawer">`に挿入されます。
+* `button_tag`は「閉じる」ボタンで、`data-action="click->slide-drawer#hide"`により、クリックすると`SlideDrawerController`の`hide()`メソッドを呼びます。
+* 最後の`<div ... data-action="click->slide-drawer#hide:prevent">`の箇所は引き出しの背景の黒い幕です。ここをクリックしたときに引き出しを閉じる必要がありますので、`SlideDrawerController`の`hide()`メソッドを呼ぶようにしています
+* 引き出しおよびや背景の黒い幕の表示・非表示は`aria-hidden`属性をCSS擬似セレクタで監視して実現しています（初期設定は`aria-hidden="true"`）
 
 ### タブボタンがある画面（Stimulus版） --- page-with-tab-buttons
 
@@ -112,18 +112,18 @@ Reactでいう[コンポーネント間で state を共有する](https://ja.rea
   <%= link_to "部屋・プラン", "",
               data: { slide_drawer_target: "tab" },
               aria: { selected: true },
-      class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
+      class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
   <%= link_to "宿の紹介", hotel_features_path(@hotel),
               data: { action: "click->slide-drawer#show",
                       slide_drawer_target: "tab",
                       aria: { selected: false },
                       turbo_frame: :slide_drawer },
-              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
+              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
   <!-- ... -->
   <%= link_to "---", "",
               data: { slide_drawer_target: "tab" },
               aria: { selected: false },
-              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
+              class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
 </div>
 
 <main class="mt-8 container mx-auto">
@@ -131,9 +131,11 @@ Reactでいう[コンポーネント間で state を共有する](https://ja.rea
 </main>
 ```
 
-* 最初に見えるタブ行。`slide-drawer#show` で開くと同時に、`data-turbo-frame="slide_drawer"` で中身を Frames 取得する
-* タブは `aria-selected` も更新するため `data-slide-drawer-target="tab"` にする
-* 選択中の下線は `aria-selected` を CSS で読む（サイトではオレンジ）
+* タブボタンがある画面です（一番最初に表示される画面）
+* `data-action="click->slide-drawer#show"`をクリックすると`SlideDrawerController`の`show()`メソッドが呼ばれ、引き出しが表示されます。
+* 同時に引き出しのコンテンツをサーバにリクエストする必要があります。`<a>`タグに`data-turbo-frame="slide_drawer"`属性をつけていますので、クリックすると自動的にTurbo Framesでリクエストが送信され、`<turbo-frame id="slide_drawer">`にレスポンスが挿入されます
+* タブボタンは`aria-selected`属性(ERBでは`aria: { selected: true/false }`と記載)も変更する必要があります（アクセシビリティの要件）。そのため`data-slide-drawer-target="tab"`として、`SlideDrawerController`からtargetとして制御できるようにしなければなりません
+* タブボタンが選択されているときは下に青い線を引いていますが、これは`aria-selected`をCSS擬似セレクタで監視することによって実装しています
 
 ### 引き出しの中身（Stimulus版） --- drawer-contents
 
@@ -145,7 +147,7 @@ Reactでいう[コンポーネント間で state を共有する](https://ja.rea
     </header>
     <div class="px-4">
       <nav class="mt-8 h-16 bg-gray-100 flex justify-between items-center">
-        <%= link_to "トピックス", hotel_features_path(@hotel), class: "text-center py-5 flex-1 h-full block px-4 border-orange-500 border-b-4" %>
+        <%= link_to "トピックス", hotel_features_path(@hotel), class: "text-center py-5 flex-1 h-full block px-4 border-blue-500 border-b-4" %>
         <%= link_to "お部屋", room_hotel_features_path(@hotel), class: "text-center py-5 flex-1 h-full block px-4" %>
         <!-- ... -->
       </nav>
@@ -155,7 +157,9 @@ Reactでいう[コンポーネント間で state を共有する](https://ja.rea
 <% end %>
 ```
 
-* 中身は `<turbo-frame id="slide_drawer">` で包む。内側リンクもデフォルトではこの Frame 内だけを遷移する
+* 引き出しの中のコードです
+* `<turbo-frame id="slide_drawer">`に囲まれていますので、これが上記のTurbo Framesに挿入されます
+* 「トピックス」「お部屋」へのリンクがありますが、これは`<turbo-frame id="slide_drawer">`に囲まれていますので、デフォルトではここのTurbo Frameの中だけを置換します（つまりページ全体をナビゲーションするのではなく、Turbo Frameの中だけをナビゲーションします）
 
 ### Stimulus Controller（Stimulus版） --- stimulus-controller
 
@@ -202,18 +206,21 @@ export default class extends Controller {
 }
 ```
 
-* Values: `shown`（開閉）、`selectedTab`（選択タブ）
-* Targets: `drawer` と `tab`
+* 引き出しを制御するStimulus Controllerです
+* Stimulus Valuesステートを定義しています。`shown`は引き出しの開閉状態、`selectedTab`は何番目のタブボタンが選択されているかを保管しています
+* `targets`を定義しています。引き出しの"drawer"とタブボタンの"tab"を指定しています
    * 画面表示を切り替えるだけであれば、CSS擬似セレクタを使ってStimulus Valuesステートを監視すれば十分です（`data-slide-drawer-shown-value`）
    * しかし`aria-*`属性を変更するには、JavaScriptでDOMを書き換える必要があります。このために`targets`を使用しています
-* `show` / `hide` は Values だけ変える（ここでの DOM 操作なし）
-* [変更コールバック](https://stimulus.hotwired.dev/reference/values#change-callbacks)から `#render()` → 見た目は CSS、`aria-*` だけ JS で更新
+* `show()`, `hide()`はタブボタンや「閉じる」ボタン、背景の黒い幕をクリックしたときに引き出しを開閉するアクションです。アクションの中ではValuesステートだけを変更して、ここではDOM操作を行いません
+* `showValueChanged()`は、[Valuesステートが変更された時に自動的に呼ばれるコールバック](https://stimulus.hotwired.dev/reference/values#change-callbacks)です。ここでは`#render()`メソッドを呼び出します。
+* `#render()`でValuesステートに応じて、実際にDOMを変更します。眼にみえる表示状態はCSS擬似セレクタですでに制御されていますので、ここでは`aria-*`属性のみを変更すれば十分です。
 
 ## まとめ(Stimulus版) --- summary-stimulus
 
-* Turbo + Stimulus の引き出し。操作・表示・aria が増えると散らかりやすい
-* [Controllerの構造](/concepts/stimulus-typical-structure)どおり Action → Values → render に寄せると追いやすい
-* 見た目は CSS、aria の同期だけ Target 経由の JS、が基本形
+* TurboとStimulusを組み合わせて引き出しUIを実装しました。
+* 複数のアクション、表示変更箇所、`aria-*`属性設定箇所があるため、気をつけないとコードは複雑になりがちです。
+* [Stimulus Controllerの構造](/concepts/stimulus-typical-structure)にしたがい、データのフローを型にはめています。そのため、処理の流れがわかりやすくなっています。
+* 表示の変更については、多くの場合、CSS擬似セレクタだけで対応できます。ただしアクセシビリティのために`aria-*`属性を変更する場合は、Stimulusの`target`を使って、JavaScriptでDOM操作をすることになります。
 
 
 
@@ -278,19 +285,19 @@ export default class extends Controller {
     <%= link_to "部屋・プラン", "",
                 data: { slide_drawer_target: "tab" },
                 aria: { selected: true },
-        class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
+        class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
     <%= link_to "宿の紹介", hotel_features_path(@hotel),
                 data: { controller: "slide-drawer-trigger",
                         action: "click->slide-drawer-trigger#show",
                         slide_drawer_target: "tab",
                         aria: { selected: false },
                         turbo_frame: :slide_drawer },
-                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
+                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
     <!-- ... -->
     <%= link_to "---", "",
                 data: { slide_drawer_target: "tab" },
                 aria: { selected: false },
-                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-orange-500" %>
+                class: "px-4 inline-block py-4 h-16 text-lg aria-selected:border-b-4 aria-selected:border-blue-500" %>
 </div>
 
 <main class="mt-8 container mx-auto">
@@ -299,7 +306,7 @@ export default class extends Controller {
 ```
 
 * Stimulus版とほとんど同じです。接続先のStimulus controllerが`SlideDrawerController`ではなく、`SlideDrawerTriggerController`だという点だけが異なります。
-* Stimulus版では`SlideDrawerController`が１つだけあったのが、`SlideDrawerZustandController`と`SlideDrawerTriggerController`の２つになったのが違いです。
+* Stimlus版では`SlideDrawerController`が１つだけあったのが、`SlideDrawerZustandController`と`SlideDrawerTriggerController`の２つになったのが違いです。
 
 ### 引き出しの中身（Zustand版） --- zustand-contents
 
@@ -458,9 +465,9 @@ export default class extends Controller {
 
 ## 離れたDOM要素間のstate共有 --- sharing-state-between-separated-elements
 
-* React では離れた箇所の state 共有は[共通祖先へ持ち上げる](https://ja.react.dev/learn/sharing-state-between-components)のが定石です。
+* Reactでは、画面の離れた箇所でstateを共有する場合は、[コンポーネント間で state を共有する](https://ja.react.dev/learn/sharing-state-between-components)ことを考えなければなりません。一般にはコンポーネントの共通祖先にstateを持たせることになります。
     * 共通の祖先が離れてしまっている場合は、prop drilling (propsバケツリレー)をするか、`useContext()`もしくはグローバルステートを使用することになります。
-* Stimulus Controller には親子関係の概念がありません。任意の箇所に `data-*-controller` を貼って接続します。
+* 一方で**Stimulus Controllerには親子関係の概念がありません**。階層に従って整理するのではなく、ジョーカー的に任意の箇所に`data-*-controller`を貼り付けてcontrollerをDOMにくっつけます。
     * 親子関係がありませんので、先祖コンポーネントにstateを持たせる発想はありません。
         * １つのStimulus controllerに持たせ、影響されるものを全て直接制御させます。**多くの場合、これが一番強力かつシンプルです**。
     * Controllerを分割して、stateを共有したい場合は多種の方法があります。
@@ -468,4 +475,4 @@ export default class extends Controller {
       * [Custom Event](https://stimulus.hotwired.dev/reference/controllers#cross-controller-coordination-with-events)を使うと、controller間でイベントおよびその`detail`をやり取りできます。
       * [Stimulus Outlets](https://stimulus.hotwired.dev/reference/outlets)を使うと、他のStimulus controllerの属性やメソッドに全てアクセスできます。複数の小さいcontrollerに分割したい時などは便利です。
       * [Zustand](https://zustand-demo.pmnd.rs/)などのグローバルステートライブラリを使うと、複数の小さいcontrollerに分割しつつステートを共有し、pub/subで密結合を避けることができます。
-* 一つの要素に複数 Controller を繋げられ、階層に縛られず Target へ届くので prop drilling も起きにくい。広い Controller を一つ置く道も、Zustand などで分割する道もある、というのが React との大きな差です。
+* Stimulusでは１つのDOM要素に複数の小さいcontrollerを繋げることができますし、DOM階層に関係なく任意の要素にアクセスできます。このため、大きくて凝集度の低いcontrollerは簡単に避けられます。またprop drillingの心配もありません。これはReactとの大きな違いです。**Stimulusでは安心して制御範囲が大きいcontrollerを作っても問題ありません**。一方でControllerを分割するときの選択肢も複数あります。

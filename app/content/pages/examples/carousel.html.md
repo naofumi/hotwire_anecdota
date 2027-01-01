@@ -1,6 +1,5 @@
 ---
 title: カルーセル
-subtitle: Valuesで現在ページを集中管理する
 description: "自作カルーセルを題材に、複数の操作と表示箇所が共有する現在ページの状態をStimulus Valuesで集中管理する方法を解説します。前後移動やページ選択のActionは状態更新に限定し、変更コールバックからスライドとページネーションを再描画する単方向データフローで、スパゲッティ化を防ぎます。"
 layout: article
 order: 70
@@ -24,9 +23,11 @@ descriptors:
     - /concepts/jquery-issues
 ---
 
-前後移動とページ選択が同じ「現在ページ」を共有するカルーセルを、Stimulus Valuesで集中管理します。ライブラリやCSSだけに任せるのではなく、状態の流れを追うための小さな実装です。
+カルーセルはよく使われるUIウィジェットで広く使われているライブラリも存在します。最近はCSSでもかなり作れるようになっています。しかしここではStimlusによるステート管理の勉強として、自作したカルーセルを紹介します。
 
-![carousel.mov](content_images/carousel.mov "mx-auto max-w-full")
+下記のようなUIになります。
+
+![carousel.mov](content_images/carousel.mov)
 
 ## 考えるポイント --- points-to-consider
 

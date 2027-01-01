@@ -1,27 +1,28 @@
 ---
 title: Turboとネットワーク遅延
-subtitle: 遅延を想定して待ちUIを設計する
 description: "Turboのサーバ通信が遅いネットワークでUIを損なう可能性と、キャッシュ、prefetch、進捗表示、aria-busyなど標準で備わる対策を解説します。意図的な遅延や低速回線で検証し、必要に応じて事前読込、待ちUI、楽観的UI、Stimulusへの切り替えを判断する方法を示します。"
 layout: article
 order: 320
 published: true
 ---
 
-Turbo はサーバと話すので、回線が遅いと体感が落ちます。キャッシュ・prefetch・進捗表示といった対策は [Turboが速い理由](/concepts/why-is-hotwire-fast) にまとめています。それでも足りないときの判断材料がこのページです。体感の比較は [いいね（遅延入りデモ）](/examples/like_button) がわかりやすいです。
-
 ## Turboはネットワーク遅延が発生しやすい --- turbo-often-creates-network-delays
 
-組み込みの主な対策:
+Turboはネットワーク通信をしますので、ネットワークが遅いとUI/UXを低下させる恐れがあります。そこで[Turboには下記の対策が組み込まれています](/concepts/why-is-hotwire-fast)。
 
-* 積極的なキャッシュ（Stale-while-revalidate）
-* 動的ページを含む prefetch
-* デフォルトの[プログレスバー](https://turbo.hotwired.dev/handbook/drive#displaying-progress)と `aria-busy` / `busy`（CSS だけで待ち表示に使える）
+* **積極的なキャッシュ:** デフォルトでStale-while-revalidate型のキャッシュが使われます。
+* **プレフェッチ:** 動的なページを含め、積極的にプレフェッチをします。
+* **ローディング状態をデフォルトで表示:** Turboはデフォルトで[プログレスバーを表示](https://turbo.hotwired.dev/handbook/drive#displaying-progress)します。またローディング中は`aria-busy`や`busy`の属性を自動的にHTMLに付けますので、CSSだけでローディング状態を表示できます。
 
-[システム状態の視認性](https://u-site.jp/alertbox/ten-usability-heuristics#section-1)のための工夫は多いですが、遅延そのものは消えないので確認が必要です。
+このようにHotwire/Turboは[システム状態の視認性](https://u-site.jp/alertbox/ten-usability-heuristics#section-1)を確保するために多くの工夫が組み込まれていますが、それでもネットワーク遅延には注意する必要があります。
 
 ## Controllerにsleepを入れて試す --- add-sleep-to-your-controller
 
-サーバ側に寄せるとコードは単純になりやすいです。ただし体感が悪いなら本末転倒です。Controller に `sleep` を入れる、または 3G をシミュレートして、遅い状態を先に見てから対策の要否を決めます。
+Turboを多く使う方がコードは簡単になりやすいです。**可能ならばなるべくサーバ側で作業した方がほぼ必ずコードがシンプルなります**。
+
+**しかしUI/UXが悪くなってしまったら本末転倒です**。
+
+そこでControllerにsleepを入れたり、ネットワーク通信を3Gにシミュレートすることをお勧めします。そうしてまずはネットワークレスポンスが遅い状態を確認します。対策が必要かどうかを検討し、必要ならば下記の方針を検討します。（不要なケースもあります。そこはケースバイケースで判断します）
 
 ## 対策 --- solutions
 
@@ -35,6 +36,6 @@ Turbo はサーバと話すので、回線が遅いと体感が落ちます。�
 
 ## まとめ --- summary
 
-* 通信がある以上、遅延の確認は欠かせない
-* デフォルトの対策は厚いが完全ではない
-* prefetch / 待ち UI / 楽観的 UI / Stimulus 先読みのどれを足すかは、体感で選ぶ
+* Turboを使ったネットワーク通信は遅延の恐れがあります。これがUI/UXを損なわないかどうかは常に確認が必要です。
+* TurboはNext.jsと比較してより多くの対策をデフォルトで用意してくれています。それでも完全ではないので、しっかり対策することが必要です。
+* いくつか対策はあります。どれを実施するべきかはケースバイケースで適宜判断をする必要があります。

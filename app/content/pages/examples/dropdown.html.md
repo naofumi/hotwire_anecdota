@@ -1,6 +1,5 @@
 ---
 title: ドロップダウン
-subtitle: 開閉とキーボード操作をStimulusで扱う
 description: "サーバ通信を使わないドロップダウンメニューをStimulusで実装し、開閉状態、キーボード操作、フォーカス移動、外側クリックなどの処理を整理します。HTMLとCSSに表示を任せ、Controllerはイベントとaria属性を扱う構造を通じて、小さなUIウィジェットをアクセシブルかつ再利用可能に作る考え方を示します。"
 layout: article
 order: 30
@@ -24,7 +23,7 @@ descriptors:
     - /concepts/stimulus-core-concept
 ---
 
-サーバ通信なしで、開閉とキーボード操作をStimulusに任せるドロップダウンです。
+ここで作るのは次のようなUIです。
 
 ![dropdown.mov](content_images/dropdown.mov "mx-auto max-w-[500px]")
 
@@ -37,7 +36,7 @@ descriptors:
    1. UI要素は大きく、ボタン（顔のアイコン）と表示されるメニューがあります
    2. 表示されるメニューからマウスが離れるとメニューが消えますが、これも制御対象になります
    3. したがって顔のアイコンとメニュー自身の双方を囲むStimulus Controllerを用意します
-3. ステートを変更するActionはマウスのホバー状態のだけで単純です。またメニューの表示・非表示の際に`aria-expanded`を変更するべきです。このようなシンプルなケースでは、[Stimulusの`Values`ステート](https://stimulus.hotwired.dev/reference/values)を使わずに、`aria-expanded`だけで十分に管理できそうです。
+3. ステートを変更するActionはマウスのホバー状態のだけで単純です。またまたメニューの表示・非表示の際に`aria-expanded`を変更するべきです。このようなシンプルなケースでは、[Stimulusの`Values`ステート](https://stimulus.hotwired.dev/reference/values)を使わずに、`aria-expanded`だけで十分に管理できそうです。
 
 ## コード (Stimulus版) --- code-stimulus
 
@@ -55,7 +54,7 @@ descriptors:
     <div class="relative ml-3 w-8"
          data-controller="dropdown"
          data-action="mouseleave->dropdown#hide">
-      <button type="button" class="peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+      <button type="button" class="peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               id="user-menu-button"
               aria-expanded="false"
               data-dropdown-target="switch"
@@ -151,7 +150,7 @@ export default class DropdownController extends Controller {
     <div class="relative ml-3 w-8"
          data-controller="dropdown-native"
          data-action="mouseleave->dropdown-native#hide">
-      <button type="button" class="[anchor-name:--user-menu] peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+      <button type="button" class="[anchor-name:--user-menu] peer relative flex rounded-full bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               id="user-menu-button"
               data-action="mouseenter->dropdown-native#show"
               data-dropdown-native-target="button"

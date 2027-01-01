@@ -83,12 +83,9 @@ class ApplicationMarkdown < MarkdownRails::Renderer::Rails
           image_tag(link, alt: alt, title: alt)
         end
       when "mov", "mp4"
-        video_classes = [ "demo-media__video", css_classes ].compact_blank.join(" ")
-        video = tag.video src: video_path(link), width: 733, height: 606, muted: true,
-                          autoplay: true, playsinline: true, controls: true,
-                          loop: true, class: video_classes,
-                          data: { turbo_permanent: true }
-        tag.figure(video, class: "demo-media")
+        tag.video src: video_path(link), width: 733, height: 606, muted: true,
+                  autoplay: true, playsinline: true, controls: true,
+                  loop: true, class: css_classes, data: { turbo_permanent: true }
       end
     end
   end
