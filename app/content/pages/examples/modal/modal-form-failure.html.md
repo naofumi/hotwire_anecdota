@@ -1,6 +1,5 @@
 ---
 title: フォーム送信バリデーション失敗
-subtitle: 失敗時はモーダルを残してエラーを返す
 description: "モーダル内のフォームがサーバサイドバリデーションに失敗した場合に、422とTurbo Streamsで入力フォームだけをエラー付きHTMLへ置き換える方法を解説します。Stimulusはレスポンスの失敗状態を読み、モーダルを閉じずに保つことで、成功時と失敗時のUIをサーバとブラウザで適切に分担します。"
 layout: article
 order: 0030
@@ -18,7 +17,7 @@ descriptors:
     - /concepts/server-perspective-frames-vs-streams
 ---
 
-バリデーション失敗時はモーダルを閉じず、エラー付きのフォームだけを差し替えます。
+Hotwireで作成したモーダルでフォームを送信し、サーバサイドバリデーションが失敗した時の処理を紹介します。下記のビデオのものになります。
 
 ![modal.mov](content_images/modal-failure.mov "max-w-[500px] mx-auto")
 <div class="text-sm font-bold max-w-[500px] mx-auto">

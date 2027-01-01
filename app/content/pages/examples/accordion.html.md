@@ -1,6 +1,5 @@
 ---
 title: アコーディオン
-subtitle: 開閉状態をaria属性とCSSで扱う
 description: "アコーディオンをStimulusとネイティブなdetails要素で実装し、開閉状態、aria属性、inert、トランジションを扱います。Stimulusではaria-expandedをCSSへ反映し、必要なアクセシビリティ処理だけをJavaScriptで補い、ブラウザ標準の進歩でさらに簡略化できることを示します。"
 layout: article
 order: 20
@@ -25,7 +24,7 @@ descriptors:
     - /concepts/stimulus-core-concept
 ---
 
-開閉状態をaria属性に置き、CSSと最小限のStimulusでアコーディオンを動かします。
+ここで作るのは下記のようなUIです。
 
 ![accordion.mov](content_images/accordion.mov "mx-auto max-w-full")
 

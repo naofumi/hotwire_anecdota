@@ -4,7 +4,6 @@ description: "StimulusがSaaSだけでなく、デザイン性を重視するマ
 section: Introduction
 layout: article
 order: 150
-published: false
 ---
 
 ## Hotwireはウェブデザイナーにも向いている
