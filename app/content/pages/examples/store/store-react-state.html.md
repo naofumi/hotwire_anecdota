@@ -21,8 +21,8 @@ descriptors:
 
 [デモはこちら](/react/iphone "demo-iphone-react")に用意しています。
 
-* ReactをHotwireのページに埋め込む必要があります。実際のApple Storeで行われている手法です。方法は[「Reactと一緒に使う」](/other_libraries/using_with_react)で紹介しています
-* 各オプションごとの製品価格および製品オプションの初期値をReactにあらかじめ渡す必要があります。これも[「Reactと一緒に使う」](/other_libraries/using_with_react)で紹介しています
+* ReactをHotwireのページに埋め込む必要があります。実際のApple Storeで行われている手法です。方法は[「Reactと一緒に使う」](/examples/using_with_react)で紹介しています
+* 各オプションごとの製品価格および製品オプションの初期値をReactにあらかじめ渡す必要があります。これも[「Reactと一緒に使う」](/examples/using_with_react)で紹介しています
 * オプションが選択されるとReactでイベントハンドラが呼び出され、イベントハンドラの中で`useState`で作成されたステートを更新します
 * Reactはステートが変更されると再レンダリングが自動的に行われます。ページ全体が再レンダリングされて、変更が反映されます
 
