@@ -156,6 +156,6 @@ export default class extends Controller {
 }
 ```
 
-* Stimulusはなるべくならば[HTMLをあまり書き換えたくない](/tips/why-avoid-rendering-html-in-stimulus)ため、画面表示の変化はなるべくCSSで実現します
+* Stimulusはなるべくならば[HTMLをあまり書き換えたくない](/concepts/why-avoid-rendering-html-in-stimulus)ため、画面表示の変化はなるべくCSSで実現します
 * `@starting-style`は2024年11月時点ではFirefoxがまだサポートしていませんが、無かったとしてもトーストが登場する時のアニメーションがないだけですので、許容範囲と考えました。ここにあるように`@starting-style`でアニメーションを処理させる選択肢を採用しました
 
