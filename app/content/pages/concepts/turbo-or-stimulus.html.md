@@ -46,7 +46,7 @@ TurboとStimulusの役割を知るには、インタラクティブUIの要件�
 
 ## ポイント: Hotwireはイベントを使うのでasync awaitが不要 --- hotwire-is-event-based
 
-HotwireのJavaScriptを書いていると、async awaitをほとんど書かないことに気づきます。それどころか、[Hotwireで使っているJavaScriptは入門者レベルの簡素なものばかりです](/opinions/hotwire_javascript_is_simple)。
+HotwireのJavaScriptを書いていると、async awaitをほとんど書かないことに気づきます。それどころか、[Hotwireで使っているJavaScriptは入門者レベルの簡素なものばかりです](/introduction/hotwire_javascript_is_simple)。
 
 この大きな要因はHotwireがJavaScriptイベントベースだからです。Stimulusがアクションを受け取るところ、Turboがレスポンスに対して後処理をする箇所はすべてイベントベースです。イベントはすべて非同期(async)に実行されます。Stimulus Controllerの中でasyncなコードを書かなくても、JavaScriptがそれをすべて非同期処理してくれるのです。
 
@@ -75,7 +75,7 @@ HotwireのJavaScriptを書いていると、async awaitをほとんど書かな�
 
 * **サーバからの最新情報が必要か？:** サーバから常に最新の情報が欲しいのであれば、Turboを使ってサーバと通信するしかありません。逆に、例えばプロフィール情報であればユーザ自身しか変更する人はいませんので、必ずしも最新である必要はありません（自ら更新したとき以来の最新であれば十分です）。その場合はStimulusで十分です
 * **HTMLは更新するか？:** [Stimulusでは大きくHTMLを書き換えるのは一般的に避けます](/concepts/why-avoid-rendering-html-in-stimulus)。CSSクラスの変更やデータの変更ぐらいは問題ありませんが、新しいコンポーネントを表示するような変更はなるべくやりません。したがって大きくHTMLを書き換える場合はTurboを使うことが多いです
-* **レスポンスはなるべく早くしたいか？:** 例えば[「いいね」ボタンでオン・オフ状態を切り替えたい時](/examples/like_button)、[サーバからのレスポンスを待っているともっさりしたUI/UXになります](/concepts/dont-overuse-turbo)。この場合はブラウザネイティブもしくはStimulusのイベント処理で楽観的UI(Optimistic UI)を作ることを検討します。逆にブログ記事を書く編集画面に遷移する場合は、多少レスポンスが遅くても問題になりません。状況に応じて楽観的UIを使うべきかを判断します
+* **レスポンスはなるべく早くしたいか？:** 例えば[「いいね」ボタンでオン・オフ状態を切り替えたい時](/examples/like_button)、[サーバからのレスポンスを待っているともっさりしたUI/UXになります](/concepts/turbo-network-lag)。この場合はブラウザネイティブもしくはStimulusのイベント処理で楽観的UI(Optimistic UI)を作ることを検討します。逆にブログ記事を書く編集画面に遷移する場合は、多少レスポンスが遅くても問題になりません。状況に応じて楽観的UIを使うべきかを判断します
 * **実装は簡単か？:** TurboとStimulusの双方で実装できるものの、Turboの方が簡単に実装できることはしばしばあります。この場合はまず最初にTurboで実装することが多いです。レスポンスを早くしたいと考えた時点で、Stimulusもしくはブラウザネイティブに切り替えるのが良いでしょう
 
 ## 私のやり方: 時期尚早な最適化を避ける --- how-i-do-it

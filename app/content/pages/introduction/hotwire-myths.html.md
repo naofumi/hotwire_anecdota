@@ -21,7 +21,7 @@ published: true
 
 ### ReactはERB/Hotwireのいずれかを選ばなければならない --- we-need-to-decide
 
-* **Reactを採用するか、それともERB/Hotwireを採用するかは二者択一ではありません**。[HotwireのページにReactを埋め込むことは簡単にできます](/other_libraries/using_with_react)。ERBの開発スピードの速さ、メンテナンス性の高さを生かしながら、Reactをどうしても使いたいところでは使うやり方が合理的です。
+* **Reactを採用するか、それともERB/Hotwireを採用するかは二者択一ではありません**。[HotwireのページにReactを埋め込むことは簡単にできます](/examples/using_with_react)。ERBの開発スピードの速さ、メンテナンス性の高さを生かしながら、Reactをどうしても使いたいところでは使うやり方が合理的です。
 * ERB/Hotwireの中にReactを埋め込むことは時代遅れであり、UI/UX的に最適ではないという考え方があります。しかしこれは間違いです。**状況次第ですが、むしろERB/HotwireにReactを埋め込んだ方が優れたUI/UXになる可能性があります**。UI/UXに大変なこだわりを持つApple社も、Apple Storeの製品選択ページではサーバレンダリングされたHTMLにReactを埋め込んでいます。特に最近の[Speculation Rules API](https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API)や`<script>`タグの[`blocking`属性](https://developer.mozilla.org/en-US/docs/Web/API/HTMLScriptElement/blocking)を使うと、MPAであってもSPAのsoft navigationを超えるUI/UXが実現できます。
 
 ### HotwireだとStorybookが使えない --- storybook-is-not-supported
